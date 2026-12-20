@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "name": "GeekRepo Components",
+  "apps": [
+    { "manifest": "components/demo-uapp/manifest.json" },
+    { "manifest": "components/demo-uapp-2/manifest.json" }
+  ]
+}

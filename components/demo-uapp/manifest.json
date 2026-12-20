@@ -1,0 +1,17 @@
+{
+  "plugin_id": "com.example.thirdparty_demo",
+  "device": "common",
+  "web_host_abi": "1.0",
+  "market": {
+    "title": { "zh_CN": "第三方示例组件", "zh_TW": "第三方範例組件", "en_US": "Third-party Demo" },
+    "summary": { "zh_CN": "本地测试用第三方 uApp，用于验证添加、安装与桥接。", "zh_TW": "本機測試用第三方 uApp，用於驗證新增、安裝與橋接。", "en_US": "Local test uApp for add, install and bridge verification." },
+    "description": { "zh_CN": "由本地 HTTPS 静态服务器提供的第三方扩展组件测试样例。", "zh_TW": "由本機 HTTPS 靜態伺服器提供的第三方擴展組件測試範例。", "en_US": "A local HTTPS-hosted third-party extension component sample." },
+    "author": "GeekRepo Test",
+    "version": "1.0.0",
+    "category": "developer",
+    "license": { "spdx": "MIT", "name": "MIT", "open_source": true },
+    "icon_class": "eth-icon-box",
+    "screenshots": { "uapp": [] },
+    "uapp": { "entry": "index.html" }
+  }
+}
