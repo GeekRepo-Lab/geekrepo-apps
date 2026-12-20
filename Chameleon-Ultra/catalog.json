@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "name": "GeekRepo Apps",
+  "name": "GeekRepo Apps · Chameleon Ultra",
   "apps": [
     { "manifest": "demo-uapp/manifest.json" },
     { "manifest": "demo-uapp-2/manifest.json" }
