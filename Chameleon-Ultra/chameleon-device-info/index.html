@@ -4,23 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>变色龙设备信息</title>
-<link href="https://lab.geekrepo.com/static/sdk/eths_uapp.css?v=2026-12-20-sdk-v278" rel="stylesheet">
-<link href="styles.css?v=20261221-official-ui-v1" rel="stylesheet">
-<script>window.ETH_I18N_LANG={scope:'chameleon_device_info',basePath:'lang/',version:'20261221-official-ui-v1',afterApply:function(){if(window.ethChameleonDeviceInfoAfterApply)window.ethChameleonDeviceInfoAfterApply();}};</script>
+<link rel="stylesheet" href="https://lab.geekrepo.com/static/sdk/eths_uapp.css?v=2026-12-20-sdk-v278">
+<link rel="stylesheet" href="styles.css?v=20261221-official-ui-v2">
+<script>
+window.__CDI_I18N = {};
+window.ethRegisterI18n = function (scope, tag, dict) {
+  if (scope === 'chameleon_device_info' && dict && typeof dict === 'object') window.__CDI_I18N[tag] = dict;
+};
+</script>
+<script src="lang/zh-cn.js?v=20261221-official-ui-v2"></script>
+<script src="lang/zh-tw.js?v=20261221-official-ui-v2"></script>
+<script src="lang/en-us.js?v=20261221-official-ui-v2"></script>
 <script src="https://lab.geekrepo.com/static/bridge/eths_third_party_bridge.js"></script>
-<script src="https://lab.geekrepo.com/static/sdk/eths_uapp.js?v=2026-12-20-sdk-v278" data-css="none" data-abi="1.0"
-        data-modules="eth_app_tip,eth_standalone_connect,eth_scroll_fade,eth_bottom_nav"
-        data-scripts="parsers.js?v=20261221-official-ui-v1,app.js?v=20261221-official-ui-v1"></script>
 </head>
 <body class="cdi-shell" data-device="chameleon" data-i18n-scope="chameleon_device_info">
 <main class="eth-page">
-  <div data-eth-page-header data-icon="eth-icon-box" data-title-key="pageTitle" data-desc-key="pageSubtitle">
-    <div class="eth-page-header-actions">
-      <button class="btn primary eth-page-header-action-btn" id="refreshBtn" type="button" data-i18n="refresh">刷新信息</button>
-      <button class="btn eth-page-header-action-btn" id="copyBtn" type="button" data-i18n="copyJson">复制 JSON</button>
+  <section class="eth-page-header eth-page-header--with-actions eth-page-header--component">
+    <div class="eth-page-header-main">
+      <div class="eth-page-header-copy">
+        <h2>
+          <span class="eth-mask-icon cdi-header-icon" aria-hidden="true"></span>
+          <span class="eth-page-header-title" data-i18n="pageTitle">变色龙设备信息</span>
+        </h2>
+      </div>
+      <div class="eth-page-header-icons"></div>
+      <div class="eth-page-header-actions">
+        <button class="btn primary eth-page-header-action-btn" id="refreshBtn" type="button" data-i18n="refresh">刷新信息</button>
+        <button class="btn eth-page-header-action-btn" id="copyBtn" type="button" data-i18n="copyJson">复制 JSON</button>
+      </div>
     </div>
-  </div>
+    <p class="eth-page-header-desc" data-i18n="pageSubtitle">一页读取 Chameleon Ultra 设备信息（只读）</p>
+  </section>
+
   <div class="eth-page-status" id="statusBar"><span class="eth-page-status-text" id="statusText">—</span></div>
+
   <div class="cdi-layout" id="content">
     <section class="cdi-panel cdi-basic">
       <div class="cdi-panel-head">
@@ -89,7 +106,13 @@
       </div>
     </section>
   </div>
-  <div class="eth-page-footer"></div>
+
+  <div class="eth-page-footer">
+    <span class="cdi-footer-nowrap">Copyright © 2025-2027 GeekRepo.com All rights reserved.</span>
+    <span class="cdi-footer-nowrap"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">冀ICP备2024083229号-4</a></span>
+  </div>
 </main>
+<script src="parsers.js?v=20261221-official-ui-v2"></script>
+<script src="app.js?v=20261221-official-ui-v2"></script>
 </body>
 </html>

@@ -4,6 +4,18 @@ body.cdi-shell .eth-page > .eth-page-header--component { flex: 0 0 auto; }
 body.cdi-shell > .eth-page > .eth-page-status { flex: 0 0 auto; }
 body.cdi-shell > .eth-page > .eth-page-footer { flex: 0 0 auto; }
 
+
+.cdi-header-icon {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  -webkit-mask-image: url(assets/icon.svg);
+  mask-image: url(assets/icon.svg);
+}
+.cdi-footer-nowrap { display: inline-block; white-space: nowrap; }
+.cdi-footer-nowrap + .cdi-footer-nowrap { margin-left: 6px; }
+.eth-page-footer a { color: inherit; text-decoration: none; }
+
 .cdi-layout {
   flex: 1 1 auto;
   min-height: 0;

@@ -4,7 +4,6 @@
   var P = window.ChameleonInfoParsers;
   var bridge = window.EthsThirdParty;
   var PARENT_ORIGIN = 'https://lab.geekrepo.com';
-  var SCOPE = 'chameleon_device_info';
   if (bridge) bridge.init({ parentOrigin: PARENT_ORIGIN, timeoutMs: 60000 });
 
   var TASKS = [
@@ -68,20 +67,42 @@
   var refreshToken = 0;
   var flashTimer = null;
 
-  function t(key, vars) {
-    var out = '';
+  var currentLang = detectLang();
+  function detectLang() {
     try {
-      if (window.EthsWebApi && EthsWebApi.i18n && typeof EthsWebApi.i18n.text === 'function') {
-        out = EthsWebApi.i18n.text(SCOPE, key);
-      }
-    } catch (_) {}
-    if (!out || out === key) out = key;
+      var raw = String(navigator.language || 'zh-CN').toLowerCase();
+      if (raw.indexOf('zh-tw') === 0 || raw.indexOf('zh-hk') === 0) return 'zh_TW';
+      if (raw.indexOf('zh') === 0) return 'zh_CN';
+      return 'en_US';
+    } catch (_) { return 'zh_CN'; }
+  }
+  function normalizeLang(value) {
+    var v = String(value || '').trim();
+    if (v === 'zh_CN' || v === 'zh_TW' || v === 'en_US') return v;
+    if (/^zh[-_]tw$/i.test(v) || /^zh[-_]hk$/i.test(v)) return 'zh_TW';
+    if (/^zh/i.test(v)) return 'zh_CN';
+    return 'en_US';
+  }
+  function t(key, vars) {
+    var table = (window.__CDI_I18N && (window.__CDI_I18N[currentLang] || window.__CDI_I18N.zh_CN)) || {};
+    var out = table[key] != null ? table[key] : key;
     if (vars) {
       Object.keys(vars).forEach(function (name) {
-        out = out.replace(new RegExp('\\{' + name + '\\}', 'g'), String(vars[name]));
+        out = String(out).replace(new RegExp('\\{' + name + '\\}', 'g'), String(vars[name]));
       });
     }
     return String(out);
+  }
+  function applyI18n() {
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+    var langAttr = currentLang === 'zh_TW' ? 'zh-TW' : (currentLang === 'en_US' ? 'en' : 'zh-CN');
+    document.documentElement.setAttribute('lang', langAttr);
+    document.title = t('pageTitle');
+    renderAll();
+  }
+  function applyTheme(theme) {
+    document.body.setAttribute('data-theme', String(theme || 'light').toLowerCase() === 'dark' ? 'dark' : 'light');
   }
   function el(id) { return document.getElementById(id); }
   function errText(error) {
@@ -394,10 +415,16 @@
     var copyBtn = el('copyBtn');
     if (refreshBtn) refreshBtn.addEventListener('click', function () { void refresh(); });
     if (copyBtn) copyBtn.addEventListener('click', copyJson);
-    window.ethChameleonDeviceInfoAfterApply = function () {
-      renderAll();
-    };
-    renderAll();
+    window.addEventListener('message', function (event) {
+      var data = event.data || {};
+      if (data.type === 'eth-theme') { applyTheme(data.theme); return; }
+      if (data.type === 'eth-lang') {
+        var next = normalizeLang(data.lang);
+        if (next !== currentLang) { currentLang = next; applyI18n(); }
+      }
+    });
+    applyTheme('light');
+    applyI18n();
   }
 
   if (document.readyState === 'loading') {
