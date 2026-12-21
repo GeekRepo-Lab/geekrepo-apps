@@ -3,24 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>
-(function () {
-  if (window.parent !== window) {
-    var meta = document.querySelector('meta[name="viewport"]');
-    if (meta && meta.parentNode) meta.parentNode.removeChild(meta);
-  }
-})();
-</script>
 <title>变色龙设备信息</title>
 <link rel="stylesheet" href="https://lab.geekrepo.com/static/sdk/eths_uapp.css?v=2026-12-20-sdk-v278">
 <link rel="stylesheet" href="https://lab.geekrepo.com/static/runtime/widgets/eth_bottom_nav.css?v=2026-12-20-sdk-v278">
 <link rel="stylesheet" href="https://lab.geekrepo.com/static/runtime/widgets/eth_app_tip.css?v=2026-12-20-sdk-v278">
-<link rel="stylesheet" href="styles.css?v=20261221-framework-v9">
+<link rel="stylesheet" href="styles.css?v=20261221-framework-v10">
 <script>
 window.ETH_I18N_LANG = {
   scope: 'chameleon_device_info',
   basePath: 'lang/',
-  version: '20261221-framework-v9',
+  version: '20261221-framework-v10',
   afterApply: function () { if (window.__CDI_AFTER_LANG) window.__CDI_AFTER_LANG(); }
 };
 window.__CDI_I18N = {};
@@ -29,9 +21,9 @@ window.ethRegisterI18n = function (scope, tag, dict) {
 };
 </script>
 <script src="https://lab.geekrepo.com/site-config.php?v=20261221-footer-config-v1"></script>
-<script src="lang/zh-cn.js?v=20261221-framework-v9"></script>
-<script src="lang/zh-tw.js?v=20261221-framework-v9"></script>
-<script src="lang/en-us.js?v=20261221-framework-v9"></script>
+<script src="lang/zh-cn.js?v=20261221-framework-v10"></script>
+<script src="lang/zh-tw.js?v=20261221-framework-v10"></script>
+<script src="lang/en-us.js?v=20261221-framework-v10"></script>
 <script src="https://lab.geekrepo.com/static/bridge/eths_third_party_bridge.js?v=20261221-standalone-sdk-v1"></script>
 <script src="https://lab.geekrepo.com/static/bridge/eths_third_party_standalone.js?v=20261221-standalone-sdk-v1"></script>
 </head>
@@ -143,7 +135,7 @@ window.ethRegisterI18n = function (scope, tag, dict) {
   <div class="eth-page-footer" id="siteFooter" style="display:none"></div>
 </main>
 <nav class="eth-bottom-nav" id="bottomNav" aria-label="底部导航"></nav>
-<script src="parsers.js?v=20261221-framework-v9"></script>
-<script src="app.js?v=20261221-framework-v9"></script>
+<script src="parsers.js?v=20261221-framework-v10"></script>
+<script src="app.js?v=20261221-framework-v10"></script>
 </body>
 </html>
