@@ -144,69 +144,15 @@
     var copyright = site.copyright != null ? String(site.copyright).trim() : 'Copyright © 2025-2027 GeekRepo.com All rights reserved.';
     var copyrightOn = siteFlag(site.copyrightEnabled, true) && !!copyright
       && (!mobileShell || siteFlag(site.copyrightMobileEnabled, true));
-    var icp = site.icp != null ? String(site.icp).trim() : '冀ICP备2024083229号-4';
-    var icpOn = siteFlag(site.icpEnabled, true) && !!icp
-      && (!mobileShell || siteFlag(site.icpMobileEnabled, true));
-    var icpUrl = site.icpUrl ? String(site.icpUrl) : 'https://beian.miit.gov.cn/';
-    var gongan = site.gongan != null ? String(site.gongan).trim() : '';
-    var gonganOn = siteFlag(site.gonganEnabled, true) && !!gongan
-      && (!mobileShell || siteFlag(site.gonganMobileEnabled, true));
-    var gonganUrl = site.gonganUrl ? String(site.gonganUrl) : 'https://beian.mps.gov.cn/';
-    var gonganIcon = site.gonganIcon ? String(site.gonganIcon) : '/static/assets/images/beian.png';
     clearNode(footer);
-    var count = 0;
-    function add(span) {
-      if (count > 0) footer.appendChild(document.createTextNode(' '));
-      footer.appendChild(span);
-      count++;
+    if (!copyrightOn) {
+      footer.style.display = 'none';
+      return;
     }
-    function nowrap() {
-      var span = document.createElement('span');
-      span.style.display = 'inline-block';
-      span.style.whiteSpace = 'nowrap';
-      return span;
-    }
-    if (copyrightOn) {
-      var copyrightSpan = nowrap();
-      copyrightSpan.textContent = copyright;
-      add(copyrightSpan);
-    }
-    if (icpOn) {
-      var icpSpan = nowrap();
-      var icpLink = document.createElement('a');
-      icpLink.href = icpUrl;
-      icpLink.target = '_blank';
-      icpLink.rel = 'noopener noreferrer';
-      icpLink.textContent = icp;
-      icpLink.style.color = 'inherit';
-      icpLink.style.textDecoration = 'none';
-      icpSpan.appendChild(icpLink);
-      add(icpSpan);
-    }
-    if (gonganOn) {
-      var gonganSpan = nowrap();
-      if (gonganIcon) {
-        var img = document.createElement('img');
-        img.src = gonganIcon;
-        img.alt = '';
-        img.width = 16;
-        img.height = 17;
-        img.style.display = 'inline';
-        img.style.verticalAlign = '-2px';
-        img.style.marginRight = '4px';
-        gonganSpan.appendChild(img);
-      }
-      var gonganLink = document.createElement('a');
-      gonganLink.href = gonganUrl;
-      gonganLink.target = '_blank';
-      gonganLink.rel = 'noopener noreferrer';
-      gonganLink.textContent = gongan;
-      gonganLink.style.color = 'inherit';
-      gonganLink.style.textDecoration = 'none';
-      gonganSpan.appendChild(gonganLink);
-      add(gonganSpan);
-    }
-    footer.style.display = count > 0 ? '' : 'none';
+    var span = document.createElement('span');
+    span.textContent = copyright;
+    footer.appendChild(span);
+    footer.style.display = '';
   }
   function applyI18n() {
     var nodes = document.querySelectorAll('[data-i18n]');
@@ -613,9 +559,9 @@
   }
 
   var NAV_ITEMS = [
-    { key: 'navInfo', icon: 'eth-icon-box', blocks: ['basicPanel', 'prefsPanel'] },
-    { key: 'navSlots', icon: 'eth-icon-list', blocks: ['slotsPanel'] },
-    { key: 'navCaps', icon: 'eth-icon-document', blocks: ['capsPanel', 'errorSection'] }
+    { key: 'navInfo', icon: 'eth-icon-setup', blocks: ['basicPanel', 'prefsPanel'] },
+    { key: 'navSlots', icon: 'eth-icon-ble', blocks: ['slotsPanel'] },
+    { key: 'navCaps', icon: 'eth-icon-cdc', blocks: ['capsPanel', 'errorSection'] }
   ];
   var navState = { nav: null, buttons: [], backBtn: null, backLabel: null, mq: null, active: 0, onChange: null };
   function navBlockEls() {
@@ -674,6 +620,30 @@
       if (label) label.textContent = t(NAV_ITEMS[i].key);
     });
   }
+  function attachNavSvg(btn, fallbackIcon, url) {
+    fallbackIcon.style.display = 'none';
+    var img = document.createElement('img');
+    img.className = 'eth-bottom-nav-icon eth-nav-svg';
+    img.alt = '';
+    img.style.display = 'none';
+    img.onload = function () {
+      if (img.parentNode !== btn) return;
+      var span = document.createElement('span');
+      span.className = 'eth-bottom-nav-icon eth-nav-svg eth-mask-icon';
+      span.setAttribute('aria-hidden', 'true');
+      var src = img.currentSrc || img.src;
+      span.style.webkitMaskImage = "url('" + src + "')";
+      span.style.maskImage = "url('" + src + "')";
+      btn.replaceChild(span, img);
+    };
+    img.onerror = function () {
+      if (img.parentNode !== btn) return;
+      img.remove();
+      fallbackIcon.style.display = '';
+    };
+    img.src = url;
+    btn.appendChild(img);
+  }
   function initBottomNav() {
     var nav = el('bottomNav');
     if (!nav) return;
@@ -691,6 +661,7 @@
     backLabel.className = 'eth-bottom-nav-label';
     backBtn.appendChild(backIcon);
     backBtn.appendChild(backLabel);
+    attachNavSvg(backBtn, backIcon, 'assets/nav_home.svg');
     backBtn.addEventListener('click', goHome);
     navState.backBtn = backBtn;
     navState.backLabel = backLabel;
@@ -708,6 +679,7 @@
       label.className = 'eth-bottom-nav-label';
       btn.appendChild(icon);
       btn.appendChild(label);
+      attachNavSvg(btn, icon, 'assets/nav_icon0' + (i + 1) + '.svg');
       btn.addEventListener('click', function () { activateBottomNav(i); });
       nav.appendChild(btn);
       navState.buttons.push(btn);
