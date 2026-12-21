@@ -1,12 +1,26 @@
-html { width: 100vw; max-width: 100vw; overflow-x: hidden; }
-body.cdi-shell {
-  width: 100vw;
-  max-width: 100vw;
-  min-width: 0;
+@font-face {
+  font-family: element-icons;
+  src: url("https://lab.geekrepo.com/api/thirdparty/font.php?v=20261221-standalone-sdk-v1") format("woff");
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+html {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  overflow: hidden;
   box-sizing: border-box;
-  height: 100vh;
-  height: 100dvh;
+}
+body.cdi-shell {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  max-width: none;
+  height: auto;
+  min-width: 0;
   margin: 0;
+  box-sizing: border-box;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -20,10 +34,10 @@ body.cdi-shell > .eth-page {
   display: flex;
   flex-direction: column;
 }
+body.cdi-shell .eth-page > .eth-app-tip { flex: 0 0 auto; }
 body.cdi-shell .eth-page > .eth-page-header--component { flex: 0 0 auto; }
 body.cdi-shell > .eth-page > .eth-page-status { flex: 0 0 auto; }
 body.cdi-shell > .eth-page > .eth-page-footer { flex: 0 0 auto; }
-
 
 a.eth-header-icon-btn,
 button.eth-header-icon-btn {
@@ -36,95 +50,6 @@ button.eth-header-icon-btn {
   line-height: 1;
   color: var(--eth-text, #303133);
 }
-.eth-header-icon-btn.cdi-connect-btn {
-  background: var(--eth-primary, #409EFF);
-  border-color: var(--eth-primary, #409EFF);
-  color: #fff;
-}
-.eth-header-icon-btn.cdi-connect-btn.is-connected {
-  background: var(--eth-danger, #F56C6C);
-  border-color: var(--eth-danger, #F56C6C);
-}
-.eth-header-icon-btn.cdi-connect-btn:disabled { cursor: wait; }
-.cdi-icon-menu-wrap { position: relative; display: inline-flex; }
-.cdi-popmenu {
-  display: none;
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  z-index: 1200;
-  min-width: 150px;
-  padding: 5px;
-  border: 1px solid var(--eth-border, rgba(0, 0, 0, .1));
-  border-radius: 10px;
-  background: var(--eth-panel, #fff);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
-}
-.cdi-popmenu.is-open { display: block; }
-.cdi-popmenu-item {
-  display: block;
-  width: 100%;
-  padding: 8px 10px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--eth-text, #303133);
-  font: inherit;
-  font-size: 13px;
-  line-height: 1.35;
-  text-align: left;
-  white-space: nowrap;
-  cursor: pointer;
-}
-@media (hover: hover) {
-  .cdi-popmenu-item:hover { background: rgba(64, 158, 255, .1); }
-}
-.cdi-popmenu-item:active { background: rgba(64, 158, 255, .2); }
-.cdi-popmenu-item.is-active {
-  color: var(--eth-primary, #409EFF);
-  font-weight: 600;
-  background: rgba(64, 158, 255, .1);
-}
-.cdi-popmenu-empty {
-  padding: 8px 10px;
-  max-width: 220px;
-  color: var(--eth-muted, #909399);
-  font-size: 12px;
-  line-height: 1.5;
-  white-space: normal;
-}
-.cdi-modal-mask {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(0, 0, 0, .45);
-}
-.cdi-modal {
-  width: min(100%, 360px);
-  padding: 18px;
-  border: 1px solid var(--eth-border, rgba(0, 0, 0, .1));
-  border-radius: 12px;
-  background: var(--eth-panel, #fff);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, .25);
-}
-.cdi-modal h3 {
-  margin: 0 0 8px;
-  font-size: 16px;
-  color: var(--eth-text, #303133);
-}
-.cdi-modal p {
-  margin: 0 0 16px;
-  color: var(--eth-text-soft, #606266);
-  font-size: 13px;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-.cdi-modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
-.cdi-modal-btn { min-width: 72px; }
 .cdi-header-icon {
   width: 26px;
   height: 26px;

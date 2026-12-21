@@ -18,6 +18,7 @@ The first third-party uApp published on GitHub for each device must be a single-
 
 - Chameleon Ultra reference: `Chameleon-Ultra/chameleon-device-info/` (`io.github.geekrepo-lab.chameleon-device-info`, category `developer`)
 - Shared icon: every device info uApp must copy `shared/device-info-icon.svg` to its own `assets/icon.svg` unchanged.
+- Help tip: every device info uApp must include the official-style yellow `使用帮助` box at the top plus the 📜 header help button explaining that the component is an example app demonstrating how to read device information.
 
 ## Open in Browser button
 
@@ -25,11 +26,12 @@ Every third-party uApp must include a header icon button (`eth-header-icon-btn e
 
 ## Standalone page behavior
 
-When a third-party uApp is opened directly in a browser (`window.parent === window`), it must adapt its own header controls because the gated official runtime/SDK is unavailable cross-origin:
+Standalone pages must run through the GeekRepo framework rather than implementing their own connection, protocol or language logic:
 
-- Hide the **Open in Browser** button.
-- Provide an independent **language** icon button (`🌐`) that opens a dropdown for `简体中文` / `繁體中文` / `English`; the selection applies to the page immediately and persists in standalone mode.
-- Provide the **connect** chain-link icon button (`eth-header-icon-btn--connect`) in the top-right header to connect the device directly in the browser (Web Bluetooth / Web Serial when available) and confirm before disconnecting. The Chameleon Ultra reference page implements a self-contained protocol transport in `transport.js`; pages should not reference official `runtime/*` scripts that require a controller session.
+- In the embedded controller iframe, **Open in Browser** calls `EthsThirdParty.standaloneLaunch()` to obtain a short-lived framework launch URL and opens that URL in a new browser tab; when the page is standalone (`window.parent === window`) the button is hidden.
+- The standalone launch URL carries a framework-issued launch credential. The page loads the public framework bootstrap `https://lab.geekrepo.com/static/bridge/eths_third_party_standalone.js`, exchanges the credential for a short-lived runtime token and the account's **authorized device profile list**, and loads the official framework i18n, Device Hub/Broker, device Profile, `eth_standalone_connect` and `eth_standalone_lang` modules.
+- Connection is verified again by the framework after the device is identified (authorized device serial / product entitlement / ban check), and device commands follow the framework third-party command policy. If the framework/account has no connection permission for the device, the connect entry is hidden or the connection is refused and closed; opening the GitHub Pages URL directly without a framework launch credential does not load device modules and cannot connect.
+- The header **connect** button (`eth-header-icon-btn--connect`) and standalone **language** dropdown (`🌐`) are provided by the framework modules, not by page-specific implementations. The page only keeps its component UI, read-only device-info task list and the official-style **Help** tip (`使用帮助` yellow box + 📜 icon).
 
 ## Device sources
 
