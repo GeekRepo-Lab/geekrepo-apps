@@ -1,5 +1,5 @@
 {
-  "plugin_id": "com.example.thirdparty_demo",
+  "plugin_id": "io.github.geekrepo-lab.demo-uapp",
   "device": "common",
   "web_host_abi": "1.0",
   "market": {
