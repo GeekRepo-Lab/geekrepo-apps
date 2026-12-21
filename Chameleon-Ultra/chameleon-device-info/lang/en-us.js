@@ -91,6 +91,20 @@
     "action_clone": "Clone UID",
     "action_battery": "Show Battery",
     "action_fieldGen": "Field Detect",
+    "appInfoBtn": "App Info",
+    "appInfoTitle": "App Info",
+    "appInfoPanel": "Component Info",
+    "appInfoIntro": "Controller Component Intro",
+    "appInfoVersion": "Version",
+    "appInfoAuthor": "Author",
+    "appInfoPluginId": "Plugin ID",
+    "appInfoLicense": "License",
+    "appInfoProjectUrl": "Project URL",
+    "appInfoBackupUrl": "Backup Project URL",
+    "appInfoClose": "Close",
+    "appInfoLoading": "Loading…",
+    "appInfoNoDesc": "No description",
+    "appInfoFallbackDesc": "Third-party example component: reads Chameleon Ultra device information through the official framework bridge, demonstrating third-party uApp framework integration and device information display.",
     "unknown": "Unknown"
   });
 })();

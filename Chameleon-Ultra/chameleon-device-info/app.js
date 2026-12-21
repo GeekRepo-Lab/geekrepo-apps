@@ -154,6 +154,160 @@
     footer.appendChild(span);
     footer.style.display = '';
   }
+  function updateContentScrollFade() {
+    var wrap = el('contentWrap');
+    var content = el('content');
+    if (!wrap || !content) return;
+    var max = content.scrollHeight - content.clientHeight;
+    wrap.classList.toggle('can-fade-up', content.scrollTop > 1);
+    wrap.classList.toggle('can-fade-down', max > 1 && content.scrollTop < max - 1);
+  }
+  function initContentScrollFade() {
+    var wrap = el('contentWrap');
+    var content = el('content');
+    if (!wrap || !content) return;
+    content.addEventListener('scroll', updateContentScrollFade, { passive: true });
+    window.addEventListener('resize', updateContentScrollFade);
+    if (window.ResizeObserver) {
+      try {
+        contentScrollObserver = new ResizeObserver(updateContentScrollFade);
+        contentScrollObserver.observe(content);
+        contentScrollObserver.observe(wrap);
+      } catch (_) {}
+    }
+    updateContentScrollFade();
+    setTimeout(updateContentScrollFade, 0);
+  }
+  function manifestLangText(value) {
+    if (!value) return '';
+    if (typeof value === 'string') return value.trim();
+    if (typeof value !== 'object') return '';
+    if (value[currentLang]) return String(value[currentLang]).trim();
+    if (currentLang === 'zh_TW' && value.zh_CN) return String(value.zh_CN).trim();
+    return String(value.zh_CN || value.en_US || '').trim();
+  }
+  function loadAppInfoManifest() {
+    if (appInfoManifest) return Promise.resolve(appInfoManifest);
+    if (!appInfoManifestPromise) {
+      appInfoManifestPromise = fetch('manifest.json', { cache: 'no-store' }).then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      }).then(function (data) {
+        appInfoManifest = data && typeof data === 'object' ? data : {};
+        return appInfoManifest;
+      }).catch(function () {
+        appInfoManifest = {};
+        return appInfoManifest;
+      });
+    }
+    return appInfoManifestPromise;
+  }
+  function ensureAppInfoOverlay() {
+    if (appInfoOverlay) return appInfoOverlay;
+    var overlay = document.createElement('div');
+    overlay.className = 'eth-app-info-overlay';
+    overlay.id = 'appInfoOverlay';
+    overlay.hidden = true;
+    overlay.innerHTML = '<div class="eth-app-info-dialog" role="dialog" aria-modal="true" aria-labelledby="appInfoTitle">'
+      + '<div class="eth-app-info-titlebar"><h3 id="appInfoTitle"></h3>'
+      + '<button type="button" class="eth-app-info-close" aria-label=""></button></div>'
+      + '<div class="eth-app-info-body"><div id="appInfoContent"></div></div></div>';
+    overlay.addEventListener('click', function (event) { if (event.target === overlay) closeAppInfo(); });
+    overlay.querySelector('.eth-app-info-close').addEventListener('click', closeAppInfo);
+    document.body.appendChild(overlay);
+    appInfoOverlay = overlay;
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && appInfoOverlay && !appInfoOverlay.hidden) closeAppInfo();
+    });
+    return overlay;
+  }
+  function appInfoRow(dl, label, value, isLink) {
+    var row = document.createElement('div');
+    var dt = document.createElement('dt');
+    dt.textContent = label;
+    var dd = document.createElement('dd');
+    var text = value == null || value === '' ? '-' : String(value);
+    if (isLink && text !== '-') {
+      var link = document.createElement('a');
+      link.href = text;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = text;
+      link.style.color = 'inherit';
+      link.style.textDecoration = 'none';
+      link.style.wordBreak = 'break-all';
+      dd.appendChild(link);
+    } else {
+      dd.textContent = text;
+    }
+    row.appendChild(dt);
+    row.appendChild(dd);
+    dl.appendChild(row);
+  }
+  function renderAppInfo() {
+    var overlay = ensureAppInfoOverlay();
+    overlay.querySelector('#appInfoTitle').textContent = t('appInfoTitle');
+    var closeBtn = overlay.querySelector('.eth-app-info-close');
+    closeBtn.textContent = '×';
+    closeBtn.setAttribute('aria-label', t('appInfoClose'));
+    var content = overlay.querySelector('#appInfoContent');
+    clearNode(content);
+    if (!appInfoManifest) {
+      var loading = document.createElement('p');
+      loading.className = 'eth-app-info-desc-text';
+      loading.textContent = t('appInfoLoading');
+      content.appendChild(loading);
+      return;
+    }
+    var market = appInfoManifest.market && typeof appInfoManifest.market === 'object' ? appInfoManifest.market : {};
+    var panel = document.createElement('div');
+    panel.className = 'eth-app-info-panel';
+    var panelTitle = document.createElement('h4');
+    panelTitle.textContent = t('appInfoPanel');
+    panel.appendChild(panelTitle);
+    var dl = document.createElement('dl');
+    var license = market.license && typeof market.license === 'object'
+      ? (market.license.name || market.license.spdx || '')
+      : (market.license || '');
+    appInfoRow(dl, t('appInfoVersion'), market.version || '-');
+    appInfoRow(dl, t('appInfoAuthor'), market.author || '-');
+    appInfoRow(dl, t('appInfoPluginId'), appInfoManifest.plugin_id || '-');
+    appInfoRow(dl, t('appInfoLicense'), license || '-');
+    if (market.project_url) appInfoRow(dl, t('appInfoProjectUrl'), market.project_url, true);
+    if (market.backup_project_url) appInfoRow(dl, t('appInfoBackupUrl'), market.backup_project_url, true);
+    panel.appendChild(dl);
+    content.appendChild(panel);
+    var descCol = document.createElement('div');
+    descCol.className = 'eth-app-info-desc-col';
+    var descTitle = document.createElement('h4');
+    descTitle.textContent = t('appInfoIntro');
+    descCol.appendChild(descTitle);
+    var desc = document.createElement('p');
+    desc.className = 'eth-app-info-desc-text';
+    desc.textContent = manifestLangText(market.description)
+      || manifestLangText(market.summary)
+      || t('appInfoFallbackDesc');
+    descCol.appendChild(desc);
+    content.appendChild(descCol);
+  }
+  function openAppInfo() {
+    var overlay = ensureAppInfoOverlay();
+    renderAppInfo();
+    overlay.hidden = false;
+    loadAppInfoManifest().then(function () {
+      if (appInfoOverlay && !appInfoOverlay.hidden) renderAppInfo();
+    });
+    var focusBtn = overlay.querySelector('.eth-app-info-close');
+    if (focusBtn && focusBtn.focus) { try { focusBtn.focus(); } catch (_) {} }
+  }
+  function closeAppInfo() {
+    if (appInfoOverlay) appInfoOverlay.hidden = true;
+  }
+  function initAppInfo() {
+    var btn = el('appInfoBtn');
+    if (!btn) return;
+    btn.addEventListener('click', openAppInfo);
+  }
   function applyI18n() {
     var nodes = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
@@ -173,6 +327,12 @@
       helpBtn.setAttribute('title', helpLabel);
       helpBtn.setAttribute('aria-label', helpLabel);
     }
+    var appInfoBtn = el('appInfoBtn');
+    if (appInfoBtn) {
+      var infoLabel = t('appInfoBtn');
+      appInfoBtn.setAttribute('title', infoLabel);
+      appInfoBtn.setAttribute('aria-label', infoLabel);
+    }
     var headerBack = el('headerBackBtn');
     if (headerBack) {
       var backLabel = t('backHome');
@@ -187,6 +347,7 @@
     renderFooter();
     renderBottomNavTexts();
     renderAll();
+    if (appInfoOverlay && !appInfoOverlay.hidden) renderAppInfo();
   }
   function applyTheme(theme) {
     document.body.setAttribute('data-theme', String(theme || 'light').toLowerCase() === 'dark' ? 'dark' : 'light');
@@ -401,6 +562,7 @@
     renderSlots();
     renderCapabilities();
     renderErrors();
+    updateContentScrollFade();
   }
   function flash(text, kind) {
     state.flash = { text: text, kind: kind || 'ok' };
@@ -565,6 +727,10 @@
     { key: 'navCaps', icon: 'eth-icon-cdc', blocks: ['capsPanel'] }
   ];
   var navState = { nav: null, buttons: [], backBtn: null, backLabel: null, mq: null, active: 0, onChange: null };
+  var appInfoOverlay = null;
+  var appInfoManifest = null;
+  var appInfoManifestPromise = null;
+  var contentScrollObserver = null;
   function navBlockEls() {
     var map = {};
     NAV_ITEMS.forEach(function (item) {
@@ -594,6 +760,7 @@
       btn.classList.toggle('is-active', on);
       btn.setAttribute('aria-current', on ? 'page' : 'false');
     });
+    setTimeout(updateContentScrollFade, 0);
   }
   function restoreBottomNavBlocks() {
     var all = navBlockEls();
@@ -606,6 +773,7 @@
       btn.classList.remove('is-active');
       btn.setAttribute('aria-current', 'false');
     });
+    setTimeout(updateContentScrollFade, 0);
   }
   function renderBottomNavTexts() {
     var nav = navState.nav;
@@ -719,8 +887,8 @@
     var tip = el('appTip');
     var helpBtn = el('helpBtn');
     var closeBtn = el('appTipClose');
-    if (closeBtn) closeBtn.addEventListener('click', function () { if (tip) tip.hidden = true; });
-    if (helpBtn) helpBtn.addEventListener('click', function () { if (tip) tip.hidden = !tip.hidden; });
+    if (closeBtn) closeBtn.addEventListener('click', function () { if (tip) tip.hidden = true; setTimeout(updateContentScrollFade, 0); });
+    if (helpBtn) helpBtn.addEventListener('click', function () { if (tip) tip.hidden = !tip.hidden; setTimeout(updateContentScrollFade, 0); });
   }
   function initOpenBrowserLink() {
     var openBtn = el('openBrowserBtn');
@@ -843,8 +1011,10 @@
       }
     });
     initBottomNav();
+    initContentScrollFade();
     initHeaderBack();
     initHelp();
+    initAppInfo();
     initOpenBrowserLink();
     applyTheme('light');
     applyI18n();

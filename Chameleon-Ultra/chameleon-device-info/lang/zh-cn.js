@@ -91,6 +91,20 @@
     "action_clone": "克隆 UID",
     "action_battery": "显示电量",
     "action_fieldGen": "场检测",
+    "appInfoBtn": "应用信息",
+    "appInfoTitle": "应用信息",
+    "appInfoPanel": "组件说明",
+    "appInfoIntro": "控制端组件介绍",
+    "appInfoVersion": "版本",
+    "appInfoAuthor": "作者",
+    "appInfoPluginId": "插件 ID",
+    "appInfoLicense": "许可",
+    "appInfoProjectUrl": "项目地址",
+    "appInfoBackupUrl": "备用项目地址",
+    "appInfoClose": "关闭",
+    "appInfoLoading": "加载中…",
+    "appInfoNoDesc": "暂无介绍",
+    "appInfoFallbackDesc": "第三方示例组件：通过官方框架桥接只读读取 Chameleon Ultra 设备信息，用于演示第三方 uApp 的框架接入与设备信息展示。",
     "unknown": "未知"
   });
 })();
