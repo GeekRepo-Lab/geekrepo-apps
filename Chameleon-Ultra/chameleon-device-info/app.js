@@ -99,6 +99,12 @@
     var langAttr = currentLang === 'zh_TW' ? 'zh-TW' : (currentLang === 'en_US' ? 'en' : 'zh-CN');
     document.documentElement.setAttribute('lang', langAttr);
     document.title = t('pageTitle');
+    var openBtn = el('openBrowserBtn');
+    if (openBtn) {
+      var label = t('openInBrowser');
+      openBtn.setAttribute('title', label);
+      openBtn.setAttribute('aria-label', label);
+    }
     renderAll();
   }
   function applyTheme(theme) {

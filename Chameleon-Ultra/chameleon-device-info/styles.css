@@ -5,6 +5,16 @@ body.cdi-shell > .eth-page > .eth-page-status { flex: 0 0 auto; }
 body.cdi-shell > .eth-page > .eth-page-footer { flex: 0 0 auto; }
 
 
+a.eth-header-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  text-decoration: none;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--eth-text, #303133);
+}
 .cdi-header-icon {
   width: 26px;
   height: 26px;

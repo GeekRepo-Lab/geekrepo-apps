@@ -19,6 +19,10 @@ The first third-party uApp published on GitHub for each device must be a single-
 - Chameleon Ultra reference: `Chameleon-Ultra/chameleon-device-info/` (`io.github.geekrepo-lab.chameleon-device-info`, category `developer`)
 - Shared icon: every device info uApp must copy `shared/device-info-icon.svg` to its own `assets/icon.svg` unchanged.
 
+## Open in Browser button
+
+Every third-party uApp must include a header icon button (`eth-header-icon-btn eth-header-icon-btn--open-browser`) in the top-right `.eth-page-header-icons` area, using the `↗️` emoji and localized `title`/`aria-label` (`Open in Browser` / `在浏览器中打开` / `在瀏覽器中開啟`). Clicking it must open the component's own standalone HTTPS page in a new window/system browser (`target="_blank" rel="noopener noreferrer"`). Official examples use their GitHub Pages URL; self-hosted developers use their own page URL.
+
 ## Device sources
 
 - `Chameleon-Ultra/` — Chameleon Ultra source (`catalog.json`, `chameleon-device-info/`, `demo-uapp/`, `demo-uapp-2/`)

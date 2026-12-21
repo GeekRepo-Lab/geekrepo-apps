@@ -6,6 +6,7 @@
     "pageSubtitle": "一頁讀取 Chameleon Ultra 裝置資訊（唯讀）",
     "refresh": "重新整理",
     "copyJson": "複製 JSON",
+    "openInBrowser": "在瀏覽器中開啟",
     "statusIdle": "等待讀取",
     "statusReading": "讀取中",
     "statusConnected": "已連線",

@@ -6,6 +6,7 @@
     "pageSubtitle": "Read Chameleon Ultra device information on one page (read-only)",
     "refresh": "Refresh",
     "copyJson": "Copy JSON",
+    "openInBrowser": "Open in Browser",
     "statusIdle": "Idle",
     "statusReading": "Reading",
     "statusConnected": "Connected",
