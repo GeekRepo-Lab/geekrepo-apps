@@ -883,12 +883,37 @@
       }
     });
   }
+  function helpDismissKey() {
+    return 'eth_app_tip_dismissed:' + location.pathname;
+  }
+  function isHelpDismissed() {
+    try { return localStorage.getItem(helpDismissKey()) === '1'; } catch (_) { return false; }
+  }
+  function setHelpDismissed(dismissed) {
+    try {
+      if (dismissed) localStorage.setItem(helpDismissKey(), '1');
+      else localStorage.removeItem(helpDismissKey());
+    } catch (_) {}
+  }
   function initHelp() {
     var tip = el('appTip');
     var helpBtn = el('helpBtn');
     var closeBtn = el('appTipClose');
-    if (closeBtn) closeBtn.addEventListener('click', function () { if (tip) tip.hidden = true; setTimeout(updateContentScrollFade, 0); });
-    if (helpBtn) helpBtn.addEventListener('click', function () { if (tip) tip.hidden = !tip.hidden; setTimeout(updateContentScrollFade, 0); });
+    if (tip && isHelpDismissed()) tip.hidden = true;
+    function hideHelp() {
+      if (tip) tip.hidden = true;
+      setHelpDismissed(true);
+      setTimeout(updateContentScrollFade, 0);
+    }
+    function toggleHelp() {
+      if (!tip) return;
+      var show = !!tip.hidden;
+      tip.hidden = !show;
+      setHelpDismissed(!show);
+      setTimeout(updateContentScrollFade, 0);
+    }
+    if (closeBtn) closeBtn.addEventListener('click', hideHelp);
+    if (helpBtn) helpBtn.addEventListener('click', toggleHelp);
   }
   function initOpenBrowserLink() {
     var openBtn = el('openBrowserBtn');
