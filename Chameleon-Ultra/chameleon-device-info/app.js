@@ -560,9 +560,9 @@
   }
 
   var NAV_ITEMS = [
-    { key: 'navInfo', icon: 'eth-icon-setup', blocks: ['basicPanel', 'prefsPanel'] },
+    { key: 'navInfo', icon: 'eth-icon-setup', blocks: ['basicPanel', 'prefsPanel', 'errorSection'] },
     { key: 'navSlots', icon: 'eth-icon-ble', blocks: ['slotsPanel'] },
-    { key: 'navCaps', icon: 'eth-icon-cdc', blocks: ['capsPanel', 'errorSection'] }
+    { key: 'navCaps', icon: 'eth-icon-cdc', blocks: ['capsPanel'] }
   ];
   var navState = { nav: null, buttons: [], backBtn: null, backLabel: null, mq: null, active: 0, onChange: null };
   function navBlockEls() {
