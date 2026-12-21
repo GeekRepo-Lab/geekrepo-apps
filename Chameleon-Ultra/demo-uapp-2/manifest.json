@@ -10,6 +10,8 @@
     "version": "1.0.0",
     "category": "developer",
     "license": { "spdx": "MIT", "name": "MIT", "open_source": true },
+    "project_url": "https://github.com/GeekRepo-Lab/geekrepo-apps/tree/main/Chameleon-Ultra/demo-uapp-2",
+    "backup_project_url": "https://gitee.com/GeekRepo/geekrepo-apps/tree/main/Chameleon-Ultra/demo-uapp-2",
     "icon_class": "eth-icon-box",
     "screenshots": { "uapp": [] },
     "uapp": { "entry": "index.html" }
