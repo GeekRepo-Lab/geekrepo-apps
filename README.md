@@ -23,6 +23,14 @@ The first third-party uApp published on GitHub for each device must be a single-
 
 Every third-party uApp must include a header icon button (`eth-header-icon-btn eth-header-icon-btn--open-browser`) in the top-right `.eth-page-header-icons` area, using the `↗️` emoji and localized `title`/`aria-label` (`Open in Browser` / `在浏览器中打开` / `在瀏覽器中開啟`). Clicking it must open the component's own standalone HTTPS page in a new window/system browser (`target="_blank" rel="noopener noreferrer"`). Official examples use their GitHub Pages URL; self-hosted developers use their own page URL.
 
+## Standalone page behavior
+
+When a third-party uApp is opened directly in a browser (`window.parent === window`), it must adapt its own header controls because the gated official runtime/SDK is unavailable cross-origin:
+
+- Hide the **Open in Browser** button.
+- Provide an independent **language** icon button (`🌐`) that opens a dropdown for `简体中文` / `繁體中文` / `English`; the selection applies to the page immediately and persists in standalone mode.
+- Provide the **connect** chain-link icon button (`eth-header-icon-btn--connect`) in the top-right header to connect the device directly in the browser (Web Bluetooth / Web Serial when available) and confirm before disconnecting. The Chameleon Ultra reference page implements a self-contained protocol transport in `transport.js`; pages should not reference official `runtime/*` scripts that require a controller session.
+
 ## Device sources
 
 - `Chameleon-Ultra/` — Chameleon Ultra source (`catalog.json`, `chameleon-device-info/`, `demo-uapp/`, `demo-uapp-2/`)

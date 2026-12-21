@@ -3,6 +3,10 @@
 
   var P = window.ChameleonInfoParsers;
   var bridge = window.EthsThirdParty;
+  var standalone = !!(window.parent === window);
+  var standaloneTransport = (standalone && window.ChameleonStandaloneTransport)
+    ? window.ChameleonStandaloneTransport.create()
+    : null;
   var PARENT_ORIGIN = 'https://lab.geekrepo.com';
   if (bridge) bridge.init({ parentOrigin: PARENT_ORIGIN, timeoutMs: 60000 });
 
@@ -56,6 +60,7 @@
 
   var state = {
     busy: false,
+    connecting: false,
     context: null,
     results: {},
     errorKey: '',
@@ -67,8 +72,28 @@
   var refreshToken = 0;
   var flashTimer = null;
 
+  var LANGUAGES = [
+    { code: 'zh_CN', label: '简体中文' },
+    { code: 'zh_TW', label: '繁體中文' },
+    { code: 'en_US', label: 'English' }
+  ];
+  var ui = {
+    langWrap: null,
+    langBtn: null,
+    langMenu: null,
+    connectWrap: null,
+    connectBtn: null,
+    connectMenu: null
+  };
+
   var currentLang = detectLang();
   function detectLang() {
+    try {
+      if (standalone) {
+        var saved = window.localStorage.getItem('cdi_lang');
+        if (saved === 'zh_CN' || saved === 'zh_TW' || saved === 'en_US') return saved;
+      }
+    } catch (_) {}
     try {
       var raw = String(navigator.language || 'zh-CN').toLowerCase();
       if (raw.indexOf('zh-tw') === 0 || raw.indexOf('zh-hk') === 0) return 'zh_TW';
@@ -104,7 +129,9 @@
       var label = t('openInBrowser');
       openBtn.setAttribute('title', label);
       openBtn.setAttribute('aria-label', label);
+      if (standalone) openBtn.style.display = 'none';
     }
+    renderStandaloneControls();
     renderBottomNavTexts();
     renderAll();
   }
@@ -163,8 +190,11 @@
     var cls = 'eth-page-status';
     var label = t('statusIdle');
     if (state.flash) {
-      cls += state.flash.kind === 'error' ? ' is-error' : ' is-ok';
+      cls += state.flash.kind === 'error' ? ' is-error' : (state.flash.kind === 'warn' ? ' is-warn' : ' is-ok');
       label = state.flash.text;
+    } else if (state.connecting) {
+      cls += ' is-progress is-indeterminate';
+      label = t('connecting');
     } else if (state.busy) {
       cls += ' is-progress is-indeterminate';
       label = t('readingHint') + (state.progress ? ' ' + state.progress : '');
@@ -179,7 +209,7 @@
     } else if (state.context) {
       if (!state.context.connected) {
         cls += ' is-warn';
-        label = t('connectHint');
+        label = t(standalone ? 'standaloneConnectHint' : 'connectHint');
       } else if (state.context.profileId !== 'chameleon') {
         cls += ' is-warn';
         label = t('wrongDevice');
@@ -190,7 +220,7 @@
       }
     } else {
       cls += ' is-warn';
-      label = t('connectHint');
+      label = t(standalone ? 'standaloneConnectHint' : 'connectHint');
     }
     bar.className = cls;
     text.textContent = label;
@@ -336,14 +366,27 @@
     state.progress = '';
     renderAll();
     try {
-      if (!bridge || typeof bridge.state !== 'function') throw { code: 'NOT_EMBEDDED' };
       var ctx;
-      try {
-        ctx = await bridge.state();
-      } catch (error) {
-        state.errorKey = (error && (error.code === 'NOT_EMBEDDED' || error.code === 'NOT_INITIALIZED')) ? error.code : 'stateFailed';
-        state.errorDetail = errText(error);
-        return;
+      if (standalone) {
+        if (!standaloneTransport) {
+          state.errorKey = 'stateFailed';
+          state.errorDetail = 'standalone transport unavailable';
+          state.context = null;
+          renderAll();
+          return;
+        }
+        ctx = standaloneTransport.isConnected()
+          ? { connected: true, profileId: 'chameleon', transport: standaloneTransport.transport() }
+          : { connected: false, profileId: '', transport: '' };
+      } else {
+        if (!bridge || typeof bridge.state !== 'function') throw { code: 'NOT_EMBEDDED' };
+        try {
+          ctx = await bridge.state();
+        } catch (error) {
+          state.errorKey = (error && (error.code === 'NOT_EMBEDDED' || error.code === 'NOT_INITIALIZED')) ? error.code : 'stateFailed';
+          state.errorDetail = errText(error);
+          return;
+        }
       }
       if (token !== refreshToken) return;
       state.context = ctx || null;
@@ -359,7 +402,9 @@
         renderStatus();
         try {
           var payload = task.payload ? new Uint8Array(task.payload) : new Uint8Array(0);
-          var res = await bridge.call('chameleonultra:' + task.id, payload, { timeout: task.timeout || 3000 });
+          var res = standalone
+            ? await standaloneTransport.request(task.id, payload, task.timeout || 3000)
+            : await bridge.call('chameleonultra:' + task.id, payload, { timeout: task.timeout || 3000 });
           var bytes = P.bytesOf(res && res.data);
           next[task.key] = { ok: true, value: task.parse(bytes), rawHex: P.hex(bytes) };
         } catch (error) {
@@ -535,6 +580,291 @@
     renderBottomNavTexts();
   }
 
+  function closeMenus(exceptMenu) {
+    if (ui.langMenu && ui.langMenu !== exceptMenu) {
+      ui.langMenu.classList.remove('is-open');
+      if (ui.langBtn) ui.langBtn.setAttribute('aria-expanded', 'false');
+    }
+    if (ui.connectMenu && ui.connectMenu !== exceptMenu) {
+      ui.connectMenu.classList.remove('is-open');
+      if (ui.connectBtn) ui.connectBtn.setAttribute('aria-expanded', 'false');
+    }
+  }
+  function toggleMenu(menu, btn) {
+    if (!menu || !btn) return;
+    var open = !menu.classList.contains('is-open');
+    closeMenus(menu);
+    menu.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function appendLinkIcon(btn) {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '18');
+    svg.setAttribute('height', '18');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    var p1 = document.createElementNS(ns, 'path');
+    p1.setAttribute('d', 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71');
+    var p2 = document.createElementNS(ns, 'path');
+    p2.setAttribute('d', 'M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71');
+    svg.appendChild(p1);
+    svg.appendChild(p2);
+    btn.appendChild(svg);
+  }
+  function selectLanguage(code) {
+    currentLang = normalizeLang(code);
+    try { if (standalone) window.localStorage.setItem('cdi_lang', currentLang); } catch (_) {}
+    closeMenus();
+    applyI18n();
+  }
+  function renderConnectMenu() {
+    var menu = ui.connectMenu;
+    if (!menu) return;
+    clearNode(menu);
+    var modes = standaloneTransport ? standaloneTransport.supportedModes() : [];
+    if (!modes.length) {
+      var empty = document.createElement('div');
+      empty.className = 'cdi-popmenu-empty';
+      empty.textContent = t('connectUnavailable');
+      menu.appendChild(empty);
+      return;
+    }
+    modes.forEach(function (mode) {
+      var item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'cdi-popmenu-item';
+      item.setAttribute('role', 'menuitem');
+      item.textContent = t(mode === 'ble' ? 'connectBle' : 'connectCdc');
+      item.addEventListener('click', function (event) {
+        event.stopPropagation();
+        closeMenus();
+        void doConnect(mode);
+      });
+      menu.appendChild(item);
+    });
+  }
+  function renderStandaloneControls() {
+    if (ui.langBtn) {
+      var langLabel = t('language');
+      ui.langBtn.setAttribute('title', langLabel);
+      ui.langBtn.setAttribute('aria-label', langLabel);
+    }
+    if (ui.langMenu) {
+      var items = ui.langMenu.querySelectorAll('.cdi-popmenu-item');
+      for (var i = 0; i < items.length; i++) {
+        var active = items[i].getAttribute('data-lang') === currentLang;
+        items[i].classList.toggle('is-active', active);
+        items[i].setAttribute('aria-checked', active ? 'true' : 'false');
+      }
+    }
+    if (ui.connectBtn) {
+      var connected = !!(standaloneTransport && standaloneTransport.isConnected());
+      var transport = standaloneTransport ? standaloneTransport.transport() : '';
+      var label = state.connecting
+        ? t('connecting')
+        : (connected ? (transport === 'cdc' ? t('connectedCdc') : (transport === 'ble' ? t('connectedBle') : t('connectDevice'))) : t('connectDevice'));
+      ui.connectBtn.disabled = !!state.connecting;
+      ui.connectBtn.style.opacity = state.connecting ? '.6' : '';
+      ui.connectBtn.classList.toggle('is-connected', connected);
+      ui.connectBtn.setAttribute('aria-label', label);
+      ui.connectBtn.setAttribute('title', label);
+      ui.connectBtn.setAttribute('aria-busy', state.connecting ? 'true' : 'false');
+      ui.connectBtn.setAttribute('data-connected', connected ? '1' : '0');
+    }
+  }
+  function showModal(options) {
+    options = options || {};
+    return new Promise(function (resolve) {
+      var mask = document.createElement('div');
+      mask.className = 'cdi-modal-mask';
+      var box = document.createElement('div');
+      box.className = 'cdi-modal';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      var title = document.createElement('h3');
+      title.textContent = options.title || '';
+      var msg = document.createElement('p');
+      msg.textContent = options.message || '';
+      var actions = document.createElement('div');
+      actions.className = 'cdi-modal-actions';
+      var okBtn = document.createElement('button');
+      okBtn.type = 'button';
+      okBtn.className = 'btn primary cdi-modal-btn';
+      okBtn.textContent = options.okText || t('ok');
+      var cancelBtn = null;
+      if (options.cancelText) {
+        cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'btn cdi-modal-btn';
+        cancelBtn.textContent = options.cancelText;
+        cancelBtn.addEventListener('click', function () { close(false); });
+        actions.appendChild(cancelBtn);
+      }
+      actions.appendChild(okBtn);
+      box.appendChild(title);
+      box.appendChild(msg);
+      box.appendChild(actions);
+      mask.appendChild(box);
+      function onKey(event) { if (event.key === 'Escape') close(false); }
+      function close(result) {
+        document.removeEventListener('keydown', onKey);
+        if (mask.parentNode) mask.parentNode.removeChild(mask);
+        resolve(result);
+      }
+      okBtn.addEventListener('click', function () { close(true); });
+      mask.addEventListener('click', function (event) { if (event.target === mask) close(false); });
+      document.addEventListener('keydown', onKey);
+      document.body.appendChild(mask);
+      setTimeout(function () { try { okBtn.focus(); } catch (_) {} }, 0);
+    });
+  }
+  async function doConnect(mode) {
+    if (!standaloneTransport || state.connecting) return;
+    state.connecting = true;
+    renderStandaloneControls();
+    renderStatus();
+    try {
+      await standaloneTransport.connect(mode);
+      state.connecting = false;
+      renderStandaloneControls();
+      await refresh();
+    } catch (error) {
+      state.connecting = false;
+      renderStandaloneControls();
+      renderStatus();
+      if (error && error.code === 'CONNECT_CANCELLED') {
+        flash(t('connectCancelled'), 'warn');
+        return;
+      }
+      await showModal({
+        title: t('connectFailedTitle'),
+        message: errText(error),
+        okText: t('ok')
+      });
+    }
+  }
+  async function askDisconnect() {
+    var ok = await showModal({
+      title: t('disconnectTitle'),
+      message: t('disconnectMessage'),
+      okText: t('disconnectOk'),
+      cancelText: t('cancel')
+    });
+    if (!ok || !standaloneTransport) return;
+    refreshToken++;
+    state.busy = false;
+    state.context = { connected: false, profileId: '', transport: '' };
+    try {
+      await standaloneTransport.disconnect();
+    } catch (_) {}
+    state.results = {};
+    state.generatedAt = '';
+    state.errorKey = '';
+    state.errorDetail = '';
+    renderAll();
+    renderStandaloneControls();
+  }
+  function initStandaloneControls() {
+    if (!standalone) return;
+    var box = document.querySelector('.eth-page-header-icons');
+    if (!box) return;
+    var openBtn = el('openBrowserBtn');
+    if (openBtn) openBtn.style.display = 'none';
+
+    var langWrap = document.createElement('span');
+    langWrap.className = 'cdi-icon-menu-wrap';
+    var langBtn = document.createElement('button');
+    langBtn.type = 'button';
+    langBtn.id = 'langBtn';
+    langBtn.className = 'eth-header-icon-btn eth-header-icon-btn--lang cdi-lang-btn';
+    langBtn.textContent = '🌐';
+    langBtn.setAttribute('aria-haspopup', 'true');
+    langBtn.setAttribute('aria-expanded', 'false');
+    var langMenu = document.createElement('div');
+    langMenu.className = 'cdi-popmenu cdi-lang-menu';
+    langMenu.id = 'langMenu';
+    langMenu.setAttribute('role', 'menu');
+    LANGUAGES.forEach(function (lang) {
+      var item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'cdi-popmenu-item';
+      item.setAttribute('role', 'menuitemradio');
+      item.setAttribute('data-lang', lang.code);
+      item.textContent = lang.label;
+      item.addEventListener('click', function (event) {
+        event.stopPropagation();
+        selectLanguage(lang.code);
+      });
+      langMenu.appendChild(item);
+    });
+    langBtn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      closeMenus(langMenu);
+      toggleMenu(langMenu, langBtn);
+    });
+    langWrap.appendChild(langBtn);
+    langWrap.appendChild(langMenu);
+    box.appendChild(langWrap);
+    ui.langWrap = langWrap;
+    ui.langBtn = langBtn;
+    ui.langMenu = langMenu;
+
+    var connectWrap = document.createElement('span');
+    connectWrap.className = 'cdi-icon-menu-wrap';
+    var connectBtn = document.createElement('button');
+    connectBtn.type = 'button';
+    connectBtn.id = 'connectBtn';
+    connectBtn.className = 'eth-header-icon-btn eth-header-icon-btn--connect cdi-connect-btn';
+    connectBtn.setAttribute('aria-haspopup', 'true');
+    connectBtn.setAttribute('aria-expanded', 'false');
+    appendLinkIcon(connectBtn);
+    var connectMenu = document.createElement('div');
+    connectMenu.className = 'cdi-popmenu cdi-connect-menu';
+    connectMenu.id = 'connectMenu';
+    connectMenu.setAttribute('role', 'menu');
+    connectBtn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      closeMenus(connectMenu);
+      if (state.connecting) return;
+      if (standaloneTransport && standaloneTransport.isConnected()) {
+        void askDisconnect();
+        return;
+      }
+      renderConnectMenu();
+      toggleMenu(connectMenu, connectBtn);
+    });
+    connectMenu.addEventListener('click', function (event) { event.stopPropagation(); });
+    connectWrap.appendChild(connectBtn);
+    connectWrap.appendChild(connectMenu);
+    box.appendChild(connectWrap);
+    ui.connectWrap = connectWrap;
+    ui.connectBtn = connectBtn;
+    ui.connectMenu = connectMenu;
+
+    if (standaloneTransport) {
+      standaloneTransport.onStateChange(function (transportState) {
+        if (!transportState.connected && state.context && state.context.connected) {
+          refreshToken++;
+          state.busy = false;
+          state.context = { connected: false, profileId: '', transport: '' };
+          renderAll();
+        }
+        renderStandaloneControls();
+      });
+    }
+    renderConnectMenu();
+    renderStandaloneControls();
+
+    document.addEventListener('click', function () { closeMenus(); });
+    document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeMenus(); });
+  }
+
   function bind() {
     var refreshBtn = el('refreshBtn');
     var copyBtn = el('copyBtn');
@@ -549,6 +879,7 @@
       }
     });
     initBottomNav();
+    initStandaloneControls();
     applyTheme('light');
     applyI18n();
   }
