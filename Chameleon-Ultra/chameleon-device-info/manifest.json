@@ -19,7 +19,7 @@
       "en_US": "First third-party uApp example for developers: read-only Chameleon Ultra device information commands through the official bridge, showing firmware version, Git version, model, chip ID, device address, current mode, active slot, battery, animation and button settings, BLE pairing switch, sleep timeout, long-press threshold, all eight slots' HF/LF types, enabled state and nicknames, capability list and raw device settings on one page, with refresh and copy JSON report; no device configuration is modified."
     },
     "author": "GeekRepo Lab",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "category": "developer",
     "license": { "spdx": "MIT", "name": "MIT", "open_source": true },
     "project_url": "https://github.com/GeekRepo-Lab/geekrepo-apps/tree/main/Chameleon-Ultra/chameleon-device-info",

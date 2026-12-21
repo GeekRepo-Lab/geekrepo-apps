@@ -59,6 +59,7 @@
   var state = {
     busy: false,
     frameworkReady: false,
+    platform: standalone ? '' : '__pending__',
     context: null,
     results: {},
     errorKey: '',
@@ -121,6 +122,92 @@
       .replace(/\n/g, '<br>')
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   }
+  function siteFlag(value, fallback) {
+    if (typeof value === 'boolean') return value;
+    if (typeof value === 'number') return value !== 0;
+    if (typeof value === 'string') {
+      var normalized = value.trim().toLowerCase();
+      if (normalized === 'true' || normalized === '1') return true;
+      if (normalized === 'false' || normalized === '0') return false;
+    }
+    return fallback;
+  }
+  function renderFooter() {
+    var footer = el('siteFooter');
+    if (!footer) return;
+    if (state.platform === '__pending__') {
+      footer.style.display = 'none';
+      return;
+    }
+    var site = window.ETH_SITE || {};
+    var mobileShell = state.platform === 'android' || state.platform === 'ios';
+    var copyright = site.copyright != null ? String(site.copyright).trim() : 'Copyright © 2025-2027 GeekRepo.com All rights reserved.';
+    var copyrightOn = siteFlag(site.copyrightEnabled, true) && !!copyright
+      && (!mobileShell || siteFlag(site.copyrightMobileEnabled, true));
+    var icp = site.icp != null ? String(site.icp).trim() : '冀ICP备2024083229号-4';
+    var icpOn = siteFlag(site.icpEnabled, true) && !!icp
+      && (!mobileShell || siteFlag(site.icpMobileEnabled, true));
+    var icpUrl = site.icpUrl ? String(site.icpUrl) : 'https://beian.miit.gov.cn/';
+    var gongan = site.gongan != null ? String(site.gongan).trim() : '';
+    var gonganOn = siteFlag(site.gonganEnabled, true) && !!gongan
+      && (!mobileShell || siteFlag(site.gonganMobileEnabled, true));
+    var gonganUrl = site.gonganUrl ? String(site.gonganUrl) : 'https://beian.mps.gov.cn/';
+    var gonganIcon = site.gonganIcon ? String(site.gonganIcon) : '/static/assets/images/beian.png';
+    clearNode(footer);
+    var count = 0;
+    function add(span) {
+      if (count > 0) footer.appendChild(document.createTextNode(' '));
+      footer.appendChild(span);
+      count++;
+    }
+    function nowrap() {
+      var span = document.createElement('span');
+      span.style.display = 'inline-block';
+      span.style.whiteSpace = 'nowrap';
+      return span;
+    }
+    if (copyrightOn) {
+      var copyrightSpan = nowrap();
+      copyrightSpan.textContent = copyright;
+      add(copyrightSpan);
+    }
+    if (icpOn) {
+      var icpSpan = nowrap();
+      var icpLink = document.createElement('a');
+      icpLink.href = icpUrl;
+      icpLink.target = '_blank';
+      icpLink.rel = 'noopener noreferrer';
+      icpLink.textContent = icp;
+      icpLink.style.color = 'inherit';
+      icpLink.style.textDecoration = 'none';
+      icpSpan.appendChild(icpLink);
+      add(icpSpan);
+    }
+    if (gonganOn) {
+      var gonganSpan = nowrap();
+      if (gonganIcon) {
+        var img = document.createElement('img');
+        img.src = gonganIcon;
+        img.alt = '';
+        img.width = 16;
+        img.height = 17;
+        img.style.display = 'inline';
+        img.style.verticalAlign = '-2px';
+        img.style.marginRight = '4px';
+        gonganSpan.appendChild(img);
+      }
+      var gonganLink = document.createElement('a');
+      gonganLink.href = gonganUrl;
+      gonganLink.target = '_blank';
+      gonganLink.rel = 'noopener noreferrer';
+      gonganLink.textContent = gongan;
+      gonganLink.style.color = 'inherit';
+      gonganLink.style.textDecoration = 'none';
+      gonganSpan.appendChild(gonganLink);
+      add(gonganSpan);
+    }
+    footer.style.display = count > 0 ? '' : 'none';
+  }
   function applyI18n() {
     var nodes = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
@@ -151,6 +238,7 @@
     var closeBtn = el('appTipClose');
     if (closeBtn) closeBtn.setAttribute('aria-label', t('closeHelp'));
     renderHelpText();
+    renderFooter();
     renderBottomNavTexts();
     renderAll();
   }
@@ -440,7 +528,11 @@
         if (!bridge || typeof bridge.state !== 'function') throw { code: 'NOT_EMBEDDED' };
         try {
           ctx = await bridge.state();
+          state.platform = ctx && ctx.platform ? String(ctx.platform).toLowerCase() : '';
+          renderFooter();
         } catch (error) {
+          state.platform = '';
+          renderFooter();
           state.errorKey = (error && (error.code === 'NOT_EMBEDDED' || error.code === 'NOT_INITIALIZED')) ? error.code : 'stateFailed';
           state.errorDetail = errText(error);
           return;
