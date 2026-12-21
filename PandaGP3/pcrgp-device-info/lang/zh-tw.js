@@ -1,9 +1,9 @@
 (function(){
   'use strict';
   window.ethRegisterI18n('pcrgp_device_info', 'zh_TW', {
-    "appTip": "本組件是面向開發者的範例應用，主要用於示範如何透過框架介面讀取裝置資訊：在控制端連線 PcrGP 後開啟本組件，點擊「重新整理」即可讀取韌體橫幅/版本、槽位、群組、卡型與設定、儲存容量、UID 與長度、模式設定、按鍵動作與歷史模式等唯讀資訊，並在一頁內顯示。\n**使用：**獨立於瀏覽器開啟時，請從控制端「在瀏覽器中開啟」進入，由框架簽發授權並連線裝置；未取得框架裝置連線權限時無法連線，未授權時頂端連線與語言按鈕顯示為置灰不可點擊。\n**複製 JSON：**儲存本次讀取結果與命令原始文字，便於排查或開發對照。\n**邊界：**僅呼叫唯讀查詢命令，不修改裝置設定，不讀取 XModem 資料。",
-    "pageTitle": "PcrGP 裝置資訊",
-    "pageSubtitle": "一頁讀取 PcrGP 裝置資訊（唯讀）",
+    "appTip": "本組件是面向開發者的範例應用，主要用於示範如何透過框架介面讀取裝置資訊：在控制端連線 PcrGP3 後開啟本組件，點擊「重新整理」即可讀取韌體橫幅/版本、槽位、群組、卡型與設定、儲存容量、UID 與長度、模式設定、按鍵動作與歷史模式等唯讀資訊，並在一頁內顯示。\n**使用：**獨立於瀏覽器開啟時，請從控制端「在瀏覽器中開啟」進入，由框架簽發授權並連線裝置；未取得框架裝置連線權限時無法連線，未授權時頂端連線與語言按鈕顯示為置灰不可點擊。\n**複製 JSON：**儲存本次讀取結果與命令原始文字，便於排查或開發對照。\n**邊界：**僅呼叫唯讀查詢命令，不修改裝置設定，不讀取 XModem 資料。",
+    "pageTitle": "PcrGP3裝置資訊",
+    "pageSubtitle": "一頁讀取 PcrGP3 裝置資訊（唯讀）",
     "refresh": "重新整理",
     "copyJson": "複製 JSON",
     "backHome": "返回首頁",
@@ -17,7 +17,7 @@
     "closeHelp": "關閉使用說明",
     "frameworkRequired": "請從控制端點擊「在瀏覽器中開啟」進入，獨立頁需要框架授權後才能執行。",
     "permissionRequired": "目前帳號未開通該裝置的連線權限，無法連線裝置。",
-    "standaloneConnectHint": "請點擊右上角連接按鈕連接 PcrGP 裝置，再點重新整理。",
+    "standaloneConnectHint": "請點擊右上角連接按鈕連接 PcrGP3 裝置，再點重新整理。",
     "statusIdle": "等待讀取",
     "statusReading": "讀取中",
     "statusConnected": "已連線",
@@ -25,8 +25,8 @@
     "statusWrongDevice": "裝置不符",
     "statusError": "讀取失敗",
     "readingHint": "正在讀取裝置資訊",
-    "connectHint": "請先在控制端連線 PcrGP 裝置，再點重新整理。",
-    "wrongDevice": "目前連線的不是 PcrGP 裝置，請切換裝置後重試。",
+    "connectHint": "請先在控制端連線 PcrGP3 裝置，再點重新整理。",
+    "wrongDevice": "目前連線的不是 PcrGP3 裝置，請切換裝置後重試。",
     "notEmbedded": "請在控制端「功能組件 → 擴充組件」中開啟本組件。",
     "notInitialized": "橋接尚未初始化，請重新開啟組件。",
     "stateFailed": "讀取連線狀態失敗",
@@ -104,7 +104,7 @@
     "appInfoClose": "關閉",
     "appInfoLoading": "載入中…",
     "appInfoNoDesc": "暫無介紹",
-    "appInfoFallbackDesc": "第三方範例組件：透過官方框架橋接唯讀讀取 PcrGP 裝置資訊，用於示範第三方 uApp 的框架接入與裝置資訊展示。",
+    "appInfoFallbackDesc": "第三方範例組件：透過官方框架橋接唯讀讀取 PcrGP3 裝置資訊，用於示範第三方 uApp 的框架接入與裝置資訊展示。",
     "unknown": "未知"
   });
 })();

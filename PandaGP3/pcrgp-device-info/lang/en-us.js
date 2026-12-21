@@ -1,9 +1,9 @@
 (function(){
   'use strict';
   window.ethRegisterI18n('pcrgp_device_info', 'en_US', {
-    "appTip": "This developer example component demonstrates how to read device information through framework interfaces: connect PcrGP in the controller and open this component, then click Refresh to read the firmware banner/version, slot, group, card type/config, memory size, UID and length, mode settings, button actions and history mode on one page.\n**Usage:** To open it standalone in a browser, enter from the controller's Open in Browser button so the framework can authorize the session and connect the device; without framework device permission the connection is unavailable, and while unauthorized the header connect and language buttons are shown greyed out and disabled.\n**Copy JSON:** Saves the current results and raw command text for troubleshooting or development reference.\n**Boundary:** Only read-only query commands are called; device configuration is not modified and XModem data is not read.",
-    "pageTitle": "PcrGP Device Info",
-    "pageSubtitle": "Read PcrGP device information on one page (read-only)",
+    "appTip": "This developer example component demonstrates how to read device information through framework interfaces: connect PcrGP3 in the controller and open this component, then click Refresh to read the firmware banner/version, slot, group, card type/config, memory size, UID and length, mode settings, button actions and history mode on one page.\n**Usage:** To open it standalone in a browser, enter from the controller's Open in Browser button so the framework can authorize the session and connect the device; without framework device permission the connection is unavailable, and while unauthorized the header connect and language buttons are shown greyed out and disabled.\n**Copy JSON:** Saves the current results and raw command text for troubleshooting or development reference.\n**Boundary:** Only read-only query commands are called; device configuration is not modified and XModem data is not read.",
+    "pageTitle": "PcrGP3 Device Info",
+    "pageSubtitle": "Read PcrGP3 device information on one page (read-only)",
     "refresh": "Refresh Info",
     "copyJson": "Copy JSON",
     "backHome": "Back Home",
@@ -17,7 +17,7 @@
     "closeHelp": "Close help",
     "frameworkRequired": "Open this page from the controller via Open in Browser; the standalone page requires framework authorization to run.",
     "permissionRequired": "This account has no connection permission for the device and cannot connect.",
-    "standaloneConnectHint": "Click the top-right connect button to connect PcrGP, then click Refresh.",
+    "standaloneConnectHint": "Click the top-right connect button to connect PcrGP3, then click Refresh.",
     "statusIdle": "Waiting to read",
     "statusReading": "Reading",
     "statusConnected": "Connected",
@@ -25,8 +25,8 @@
     "statusWrongDevice": "Device mismatch",
     "statusError": "Read failed",
     "readingHint": "Reading device information",
-    "connectHint": "Connect PcrGP in the controller first, then click Refresh.",
-    "wrongDevice": "The connected device is not a PcrGP; switch the device and try again.",
+    "connectHint": "Connect PcrGP3 in the controller first, then click Refresh.",
+    "wrongDevice": "The connected device is not a PcrGP3; switch the device and try again.",
     "notEmbedded": "Open this component in the controller under Feature Components → Extensions.",
     "notInitialized": "Bridge is not initialized; reopen the component.",
     "stateFailed": "Failed to read connection state",
@@ -104,7 +104,7 @@
     "appInfoClose": "Close",
     "appInfoLoading": "Loading…",
     "appInfoNoDesc": "No description",
-    "appInfoFallbackDesc": "Third-party example component: reads PcrGP device information in read-only mode through the official framework bridge to demonstrate third-party uApp integration and device information display.",
+    "appInfoFallbackDesc": "Third-party example component: reads PcrGP3 device information in read-only mode through the official framework bridge to demonstrate third-party uApp integration and device information display.",
     "unknown": "Unknown"
   });
 })();

@@ -1,9 +1,9 @@
 (function(){
   'use strict';
   window.ethRegisterI18n('pcrgp_device_info', 'zh_CN', {
-    "appTip": "本组件是面向开发者的示例应用，主要用于演示如何通过框架接口读取设备信息：在控制端连接 PcrGP 后打开本组件，点击「刷新信息」即可读取固件横幅/版本、槽位、组、卡型与配置、存储容量、UID 与长度、模式设置、按键动作和历史模式等只读信息，并在一页内展示。\n**使用：**独立在浏览器打开时，请从控制端「在浏览器中打开」进入，由框架签发授权并连接设备；未获得框架设备连接权限时无法连接，未授权时顶部连接与语言按钮显示为置灰不可点击。\n**复制 JSON：**保存本次读取结果与命令原始文本，便于排障或开发对照。\n**边界：**仅调用只读查询命令，不修改设备配置，不读取 XModem 数据。",
-    "pageTitle": "PcrGP 设备信息",
-    "pageSubtitle": "一页读取 PcrGP 设备信息（只读）",
+    "appTip": "本组件是面向开发者的示例应用，主要用于演示如何通过框架接口读取设备信息：在控制端连接 PcrGP3 后打开本组件，点击「刷新信息」即可读取固件横幅/版本、槽位、组、卡型与配置、存储容量、UID 与长度、模式设置、按键动作和历史模式等只读信息，并在一页内展示。\n**使用：**独立在浏览器打开时，请从控制端「在浏览器中打开」进入，由框架签发授权并连接设备；未获得框架设备连接权限时无法连接，未授权时顶部连接与语言按钮显示为置灰不可点击。\n**复制 JSON：**保存本次读取结果与命令原始文本，便于排障或开发对照。\n**边界：**仅调用只读查询命令，不修改设备配置，不读取 XModem 数据。",
+    "pageTitle": "PcrGP3设备信息",
+    "pageSubtitle": "一页读取 PcrGP3 设备信息（只读）",
     "refresh": "刷新信息",
     "copyJson": "复制 JSON",
     "backHome": "返回首页",
@@ -17,7 +17,7 @@
     "closeHelp": "关闭使用帮助",
     "frameworkRequired": "请从控制端点击「在浏览器中打开」进入，独立页需要框架授权后才能运行。",
     "permissionRequired": "当前账号未开通该设备的连接权限，无法连接设备。",
-    "standaloneConnectHint": "请点击右上角连接按钮连接 PcrGP 设备，再点击刷新。",
+    "standaloneConnectHint": "请点击右上角连接按钮连接 PcrGP3 设备，再点击刷新。",
     "statusIdle": "等待读取",
     "statusReading": "读取中",
     "statusConnected": "已连接",
@@ -25,8 +25,8 @@
     "statusWrongDevice": "设备不匹配",
     "statusError": "读取失败",
     "readingHint": "正在读取设备信息",
-    "connectHint": "请先在控制端连接 PcrGP 设备，再点击刷新。",
-    "wrongDevice": "当前连接的不是 PcrGP 设备，请切换设备后重试。",
+    "connectHint": "请先在控制端连接 PcrGP3 设备，再点击刷新。",
+    "wrongDevice": "当前连接的不是 PcrGP3 设备，请切换设备后重试。",
     "notEmbedded": "请在控制端「功能组件 → 扩展组件」中打开本组件。",
     "notInitialized": "桥接尚未初始化，请重新打开组件。",
     "stateFailed": "读取连接状态失败",
@@ -104,7 +104,7 @@
     "appInfoClose": "关闭",
     "appInfoLoading": "加载中…",
     "appInfoNoDesc": "暂无介绍",
-    "appInfoFallbackDesc": "第三方示例组件：通过官方框架桥接只读读取 PcrGP 设备信息，用于演示第三方 uApp 的框架接入与设备信息展示。",
+    "appInfoFallbackDesc": "第三方示例组件：通过官方框架桥接只读读取 PcrGP3 设备信息，用于演示第三方 uApp 的框架接入与设备信息展示。",
     "unknown": "未知"
   });
 })();
