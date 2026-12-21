@@ -1,11 +1,11 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>viewport probe</title></head>
 <body style="margin:0;font-size:16px;overflow-wrap:anywhere">
-<div id="out">probe</div>
+<div id="out" style="max-width:100%;box-sizing:border-box">probe</div>
 <script>
 function info(){
   var vv = window.visualViewport || {};
-  return { w: innerWidth, h: innerHeight, dpr: devicePixelRatio, sw: screen.width, sh: screen.height, ow: outerWidth, oh: outerHeight, cw: document.documentElement.clientWidth, ch: document.documentElement.clientHeight, vvw: vv.width, vvh: vv.height, vvs: vv.scale, standalone: parent === window };
+  return { w: innerWidth, h: innerHeight, dpr: devicePixelRatio, sw: screen.width, sh: screen.height, cw: document.documentElement.clientWidth, ch: document.documentElement.clientHeight, vvw: vv.width, vvh: vv.height, vvs: vv.scale };
 }
 function send(type){
   var data = { type: type, info: info() };
@@ -13,7 +13,11 @@ function send(type){
   try { parent.postMessage(data, '*'); } catch (e) {}
 }
 send('probe');
-setTimeout(function(){ send('probe-late'); }, 1000);
+setTimeout(function(){
+  try { parent.postMessage({ type: 'eth-third-party-viewport-fix', innerWidth: innerWidth, innerHeight: innerHeight }, '*'); } catch (e) {}
+}, 300);
+setTimeout(function(){ send('probe-after'); }, 1200);
+setTimeout(function(){ send('probe-final'); }, 3000);
 window.addEventListener('resize', function(){ send('probe-resize'); });
 </script>
 </body></html>
