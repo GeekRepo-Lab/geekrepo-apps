@@ -386,6 +386,7 @@
       if (r && !r.ok) errors.push(t(taskLabelKey(task)) + ' (' + task.id + '): ' + r.error);
     });
     section.hidden = !errors.length;
+    if (navState.mq && navState.mq.matches && navState.nav) activateBottomNav(navState.active);
     errors.forEach(function (line) {
       var li = document.createElement('li');
       li.textContent = line;
