@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>变色龙设备信息</title>
+<link rel="stylesheet" href="https://lab.geekrepo.com/static/sdk/eths_uapp.css?v=2026-12-20-sdk-v278">
+<link rel="stylesheet" href="https://lab.geekrepo.com/static/runtime/widgets/eth_bottom_nav.css?v=2026-12-20-sdk-v278">
+<link rel="stylesheet" href="https://lab.geekrepo.com/static/runtime/widgets/eth_app_tip.css?v=2026-12-20-sdk-v278">
+<link rel="stylesheet" href="styles.css?v=20261221-framework-v12">
+<script>
+window.ETH_I18N_LANG = {
+  scope: 'chameleon_device_info',
+  basePath: 'lang/',
+  version: '20261221-framework-v12',
+  afterApply: function () { if (window.__CDI_AFTER_LANG) window.__CDI_AFTER_LANG(); }
+};
+window.__CDI_I18N = {};
+window.ethRegisterI18n = function (scope, tag, dict) {
+  if (scope === 'chameleon_device_info' && dict && typeof dict === 'object') window.__CDI_I18N[tag] = dict;
+};
+</script>
+<script src="https://lab.geekrepo.com/site-config.php?v=20261221-footer-config-v1"></script>
+<script src="lang/zh-cn.js?v=20261221-framework-v12"></script>
+<script src="lang/zh-tw.js?v=20261221-framework-v12"></script>
+<script src="lang/en-us.js?v=20261221-framework-v12"></script>
+<script src="https://lab.geekrepo.com/static/bridge/eths_third_party_bridge.js?v=20261221-standalone-sdk-v1"></script>
+<script src="https://lab.geekrepo.com/static/bridge/eths_third_party_standalone.js?v=20261221-standalone-sdk-v1"></script>
+</head>
+<body class="cdi-shell" data-device="chameleon" data-plugin-id="io.github.geekrepo-lab.chameleon-device-info" data-i18n-scope="chameleon_device_info">
+<main class="eth-page">
+  <aside class="eth-app-tip" id="appTip" role="region" aria-label="使用帮助">
+    <div class="eth-app-tip__content">
+      <h2 class="eth-app-tip__title">
+        <span class="eth-app-tip__icon" aria-hidden="true">?</span>
+        <span class="eth-app-tip__title-text" data-i18n="helpTitle">使用帮助</span>
+      </h2>
+      <p class="eth-app-tip__text eth-scroll-fade-y" id="appTipText"></p>
+    </div>
+    <button class="eth-app-tip__close" id="appTipClose" type="button" aria-label="关闭使用帮助">×</button>
+  </aside>
+
+  <section class="eth-page-header eth-page-header--with-actions eth-page-header--component eth-has-actions">
+    <div class="eth-page-header-main eth-has-actions">
+      <div class="eth-page-header-copy">
+        <h2 id="pageTitleRow">
+          <button class="eth-page-header-back" id="headerBackBtn" type="button" aria-label="返回首页" title="返回首页"></button>
+          <span class="eth-mask-icon eth-page-header-icon cdi-header-icon" aria-hidden="true"></span>
+          <span class="eth-page-header-title" data-i18n="pageTitle">变色龙设备信息</span>
+        </h2>
+      </div>
+      <div class="eth-page-header-icons">
+        <button class="eth-header-icon-btn eth-header-icon-btn--help" id="helpBtn" type="button" aria-label="使用帮助" title="使用帮助">📜</button>
+        <a class="eth-header-icon-btn eth-header-icon-btn--open-browser" id="openBrowserBtn" href="https://geekrepo-lab.github.io/geekrepo-apps/Chameleon-Ultra/chameleon-device-info/index.html" target="_blank" rel="noopener noreferrer" aria-label="在浏览器中打开" title="在浏览器中打开">↗️</a>
+      </div>
+      <div class="eth-page-header-actions">
+        <button class="btn primary eth-page-header-action-btn" id="refreshBtn" type="button" data-i18n="refresh">刷新信息</button>
+        <button class="btn eth-page-header-action-btn" id="copyBtn" type="button" data-i18n="copyJson">复制 JSON</button>
+      </div>
+    </div>
+    <p class="eth-page-header-desc" data-i18n="pageSubtitle">一页读取 Chameleon Ultra 设备信息（只读）</p>
+  </section>
+
+  <div class="eth-page-status" id="statusBar"><span class="eth-page-status-text" id="statusText">—</span></div>
+
+  <div class="cdi-layout" id="content">
+    <section class="cdi-panel cdi-basic" id="basicPanel">
+      <div class="cdi-panel-head">
+        <h2 data-i18n="basicTitle">基本信息</h2>
+        <span class="cdi-sub" data-i18n="readOnlyHint">仅调用只读设备信息命令</span>
+      </div>
+      <div class="cdi-panel-body">
+        <dl class="cdi-kv" id="basicKv"></dl>
+        <div class="cdi-raw" id="rawSettingsBox" hidden>
+          <div class="cdi-sub" data-i18n="settingsRaw">设备设置原始数据（1034）</div>
+          <div class="mono" id="rawSettingsValue">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cdi-panel cdi-prefs" id="prefsPanel">
+      <div class="cdi-panel-head">
+        <h2 data-i18n="batteryTitle">电量、按键与偏好</h2>
+      </div>
+      <div class="cdi-panel-body">
+        <dl class="cdi-kv" id="batteryKv"></dl>
+      </div>
+    </section>
+
+    <section class="cdi-panel cdi-slots" id="slotsPanel">
+      <div class="cdi-panel-head">
+        <h2 data-i18n="slotsTitle">8 个槽位信息</h2>
+        <span class="cdi-sub" data-i18n="slotsHint">类型、启用状态与昵称</span>
+      </div>
+      <div class="cdi-panel-body">
+        <div class="cdi-table-wrap">
+          <table class="cdi-table">
+            <thead>
+              <tr>
+                <th data-i18n="slotCol">槽位</th>
+                <th data-i18n="hfTypeCol">HF 类型</th>
+                <th data-i18n="lfTypeCol">LF 类型</th>
+                <th data-i18n="hfEnabledCol">HF 开启</th>
+                <th data-i18n="lfEnabledCol">LF 开启</th>
+                <th data-i18n="hfNickCol">HF 昵称</th>
+                <th data-i18n="lfNickCol">LF 昵称</th>
+              </tr>
+            </thead>
+            <tbody id="slotTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="cdi-panel cdi-caps" id="capsPanel">
+      <div class="cdi-panel-head">
+        <h2 data-i18n="capabilitiesTitle">设备能力</h2>
+        <span class="cdi-sub" id="capabilitiesSub">—</span>
+      </div>
+      <div class="cdi-panel-body">
+        <div class="cdi-tags" id="capabilityList"></div>
+      </div>
+    </section>
+
+    <section class="cdi-panel cdi-errors" id="errorSection" hidden>
+      <div class="cdi-panel-head">
+        <h2 data-i18n="errorsTitle">读取异常</h2>
+      </div>
+      <div class="cdi-panel-body">
+        <ul class="cdi-error-list" id="errorList"></ul>
+      </div>
+    </section>
+  </div>
+
+  <div class="eth-page-footer" id="siteFooter" style="display:none"></div>
+</main>
+<nav class="eth-bottom-nav" id="bottomNav" aria-label="底部导航"></nav>
+<script src="parsers.js?v=20261221-framework-v12"></script>
+<script src="app.js?v=20261221-framework-v12"></script>
+<script>
+function __rect(sel){ var el=document.querySelector(sel); if(!el) return null; var r=el.getBoundingClientRect(); return {x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height)}; }
+function __report(){
+  var cs=getComputedStyle(document.body);
+  try { parent.postMessage({type:'eth-cdi-probe', w:innerWidth, h:innerHeight, dpr:devicePixelRatio, sw:screen.width, cw:document.documentElement.clientWidth, bw:Math.round(document.body.getBoundingClientRect().width), vvw:Math.round(visualViewport.width), vvh:Math.round(visualViewport.height), body:__rect('body'), page:__rect('.eth-page'), tip:__rect('.eth-app-tip'), layout:__rect('.cdi-layout'), cssWidth:cs.width, cssPos:cs.position, cssZoom:cs.zoom}, '*'); } catch(e) {}
+}
+setTimeout(__report, 1500);
+setTimeout(__report, 3500);
+addEventListener('resize', function(){ setTimeout(__report, 200); });
+</script>
+</body>
+</html>
