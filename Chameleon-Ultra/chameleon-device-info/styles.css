@@ -1,5 +1,24 @@
-body.cdi-shell { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
-body.cdi-shell > .eth-page { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+html { width: 100%; max-width: 100%; }
+body.cdi-shell {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+body.cdi-shell > .eth-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
 body.cdi-shell .eth-page > .eth-page-header--component { flex: 0 0 auto; }
 body.cdi-shell > .eth-page > .eth-page-status { flex: 0 0 auto; }
 body.cdi-shell > .eth-page > .eth-page-footer { flex: 0 0 auto; }
@@ -28,6 +47,9 @@ a.eth-header-icon-btn {
 
 .cdi-layout {
   flex: 1 1 auto;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -73,7 +95,7 @@ a.eth-header-icon-btn {
   font-size: 11px;
   font-weight: 400;
 }
-.cdi-panel-body { padding: 12px; }
+.cdi-panel-body { min-width: 0; max-width: 100%; padding: 12px; }
 
 .cdi-kv { margin: 0; font-size: 13px; }
 .cdi-kv > div {
