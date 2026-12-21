@@ -233,8 +233,8 @@
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.textContent = text;
-      link.style.color = 'inherit';
-      link.style.textDecoration = 'none';
+      link.style.color = 'var(--eth-primary, #409EFF)';
+      link.style.textDecoration = 'underline';
       link.style.wordBreak = 'break-all';
       dd.appendChild(link);
     } else {
