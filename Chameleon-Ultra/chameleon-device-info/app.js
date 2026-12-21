@@ -246,13 +246,21 @@
     document.body.setAttribute('data-theme', String(theme || 'light').toLowerCase() === 'dark' ? 'dark' : 'light');
   }
   function el(id) { return document.getElementById(id); }
+  var viewportFixTimer = 0;
   function requestEmbeddedViewportFix() {
     if (standalone) return;
-    var dpr = Number(window.devicePixelRatio) || 1;
-    var screenW = window.screen && window.screen.width ? Number(window.screen.width) : 0;
-    if (dpr > 1.05 && screenW > 200 && Math.abs(window.innerWidth * dpr - screenW) <= Math.max(8, screenW * 0.03)) {
-      try { window.parent.postMessage({ type: 'eth-third-party-viewport-fix' }, PARENT_ORIGIN); } catch (_) {}
-    }
+    try {
+      window.parent.postMessage({
+        type: 'eth-third-party-viewport-fix',
+        innerWidth: window.innerWidth,
+        innerHeight: window.innerHeight
+      }, PARENT_ORIGIN);
+    } catch (_) {}
+  }
+  function scheduleEmbeddedViewportFix() {
+    if (standalone) return;
+    clearTimeout(viewportFixTimer);
+    viewportFixTimer = setTimeout(requestEmbeddedViewportFix, 120);
   }
   function goHome() {
     if (standalone) return;
@@ -882,6 +890,7 @@
     initHelp();
     requestEmbeddedViewportFix();
     window.addEventListener('load', requestEmbeddedViewportFix);
+    window.addEventListener('resize', scheduleEmbeddedViewportFix);
     initOpenBrowserLink();
     applyTheme('light');
     applyI18n();
