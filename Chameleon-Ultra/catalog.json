@@ -2,7 +2,14 @@
   "schema": 1,
   "name": "GeekRepo Apps · Chameleon Ultra",
   "apps": [
-    { "manifest": "demo-uapp/manifest.json" },
-    { "manifest": "demo-uapp-2/manifest.json" }
+    {
+      "manifest": "chameleon-device-info/manifest.json"
+    },
+    {
+      "manifest": "demo-uapp/manifest.json"
+    },
+    {
+      "manifest": "demo-uapp-2/manifest.json"
+    }
   ]
 }

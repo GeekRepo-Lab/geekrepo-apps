@@ -1,0 +1,31 @@
+{
+  "plugin_id": "io.github.geekrepo-lab.chameleon-device-info",
+  "device": "chameleon",
+  "web_host_abi": "1.0",
+  "market": {
+    "title": {
+      "zh_CN": "变色龙设备信息",
+      "zh_TW": "變色龍裝置資訊",
+      "en_US": "Chameleon Device Info"
+    },
+    "summary": {
+      "zh_CN": "一页读取并展示变色龙设备版本、模式、槽位、电量、按键与能力信息。",
+      "zh_TW": "一頁讀取並顯示變色龍裝置版本、模式、槽位、電量、按鍵與能力資訊。",
+      "en_US": "Read and display Chameleon version, mode, slots, battery, buttons and capabilities on one page."
+    },
+    "description": {
+      "zh_CN": "面向开发者的首款第三方 uApp 示例：通过官方桥接只读调用 Chameleon Ultra 设备信息命令，在一个页面内汇总展示固件版本、Git 版本、型号、芯片 ID、设备地址、当前模式、活动槽位、电量、动画与按键设置、BLE 配对开关、休眠超时、长按阈值、8 个槽位的 HF/LF 类型/启用状态/昵称、能力列表与设备设置原始数据，支持刷新和复制 JSON 诊断报告；不修改设备配置。",
+      "zh_TW": "面向開發者的首款第三方 uApp 範例：透過官方橋接唯讀呼叫 Chameleon Ultra 裝置資訊命令，在一個頁面內彙總顯示韌體版本、Git 版本、型號、晶片 ID、裝置位址、目前模式、活動槽位、電量、動畫與按鍵設定、BLE 配對開關、休眠逾時、長按閾值、8 個槽位的 HF/LF 類型/啟用狀態/暱稱、能力清單與裝置設定原始資料，支援重新整理和複製 JSON 診斷報告；不修改裝置設定。",
+      "en_US": "First third-party uApp example for developers: read-only Chameleon Ultra device information commands through the official bridge, showing firmware version, Git version, model, chip ID, device address, current mode, active slot, battery, animation and button settings, BLE pairing switch, sleep timeout, long-press threshold, all eight slots' HF/LF types, enabled state and nicknames, capability list and raw device settings on one page, with refresh and copy JSON report; no device configuration is modified."
+    },
+    "author": "GeekRepo Lab",
+    "version": "1.0.0",
+    "category": "developer",
+    "license": { "spdx": "MIT", "name": "MIT", "open_source": true },
+    "project_url": "https://github.com/GeekRepo-Lab/geekrepo-apps/tree/main/Chameleon-Ultra/chameleon-device-info",
+    "backup_project_url": "https://gitee.com/GeekRepo/geekrepo-apps/tree/main/Chameleon-Ultra/chameleon-device-info",
+    "icon_class": "eth-icon-box",
+    "screenshots": { "uapp": [] },
+    "uapp": { "entry": "index.html" }
+  }
+}
