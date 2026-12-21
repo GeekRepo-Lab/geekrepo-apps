@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>viewport probe</title></head>
+<body style="margin:0;font-size:24px">
+<div id="out">probe</div>
+<script>
+function info(){
+  return { w: innerWidth, h: innerHeight, dpr: devicePixelRatio, sw: screen.width, sh: screen.height, ow: outerWidth, oh: outerHeight, standalone: parent === window, ua: navigator.userAgent };
+}
+function send(type){
+  var data = { type: type, info: info() };
+  document.getElementById('out').textContent = JSON.stringify(data.info);
+  try { parent.postMessage(data, '*'); } catch (e) {}
+}
+send('probe');
+setTimeout(function(){ send('probe-late'); }, 800);
+window.addEventListener('resize', function(){ send('probe-resize'); });
+</script>
+</body></html>
