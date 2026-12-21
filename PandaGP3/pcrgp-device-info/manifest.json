@@ -1,0 +1,41 @@
+{
+  "plugin_id": "io.github.geekrepo-lab.pcrgp-device-info",
+  "device": "pcrgp",
+  "web_host_abi": "1.0",
+  "market": {
+    "title": {
+      "zh_CN": "PcrGP 设备信息",
+      "zh_TW": "PcrGP 裝置資訊",
+      "en_US": "PcrGP Device Info"
+    },
+    "summary": {
+      "zh_CN": "一页读取并展示 PcrGP 设备固件、槽位、卡型、UID 与设置信息。",
+      "zh_TW": "一頁讀取並顯示 PcrGP 裝置韌體、槽位、卡型、UID 與設定資訊。",
+      "en_US": "Read and display PcrGP firmware, slot, card type, UID and setting information on one page."
+    },
+    "description": {
+      "zh_CN": "面向开发者的第三方 uApp 示例：通过官方桥接只读调用 PcrGP ASCII 壳命令，在一个页面内汇总展示固件横幅与版本、当前槽位与组、卡型/配置、存储容量、UID 长度与当前 UID、UID/SAK/GDM/自动换号/防火墙/轮询阈值/历史模式等设置、按键动作与昵称，并根据成功返回的只读查询展示可用能力标签，支持刷新和复制 JSON 诊断报告；不修改设备配置。",
+      "zh_TW": "面向開發者的第三方 uApp 範例：透過官方橋接唯讀呼叫 PcrGP ASCII 殼命令，在一個頁面內彙總顯示韌體橫幅與版本、目前槽位與群組、卡型/設定、儲存容量、UID 長度與目前 UID、UID/SAK/GDM/自動換號/防火牆/輪詢閾值/歷史模式等設定、按鍵動作與暱稱，並依成功返回的唯讀查詢顯示可用能力標籤，支援重新整理和複製 JSON 診斷報告；不修改裝置設定。",
+      "en_US": "Third-party uApp developer example: read-only PcrGP ASCII shell commands through the official bridge, showing the firmware banner and version, active slot and group, card type/config, memory size, UID length and current UID, UID/SAK/GDM/auto-change/firewall/threshold/history settings, button actions and nickname on one page, plus capability tags derived from successful read-only queries, with refresh and copy JSON report; no device configuration is modified."
+    },
+    "author": "GeekRepo Lab",
+    "version": "1.0.0",
+    "category": "developer",
+    "license": {
+      "spdx": "MIT",
+      "name": "MIT",
+      "open_source": true
+    },
+    "project_url": "https://github.com/GeekRepo-Lab/geekrepo-apps/tree/main/PandaGP3/pcrgp-device-info",
+    "backup_project_url": "https://gitee.com/GeekRepo/geekrepo-apps/tree/main/PandaGP3/pcrgp-device-info",
+    "icon_class": "eth-icon-box",
+    "screenshots": {
+      "uapp": [
+        "assets/uapp_shot_1.webp"
+      ]
+    },
+    "uapp": {
+      "entry": "index.html"
+    }
+  }
+}

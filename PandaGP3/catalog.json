@@ -1,5 +1,9 @@
 {
   "schema": 1,
   "name": "GeekRepo Apps · PandaGP3",
-  "apps": []
+  "apps": [
+    {
+      "manifest": "pcrgp-device-info/manifest.json"
+    }
+  ]
 }

@@ -19,6 +19,7 @@
 每台设备在 GitHub 上发布的首款第三方 uApp 必须是 `developer` 分类（Development / Debugging）的单页**设备信息**（Device Info）组件。即使官方系统设置页提供类似信息，它仍需作为只读的开发者入门组件，在一页内读取并展示所有可公开读取的设备信息。新设备接入以及任意设备的首款第三方 uApp 都必须遵循此规则。
 
 - Chameleon Ultra 参考实现：`Chameleon-Ultra/chameleon-device-info/`（`io.github.geekrepo-lab.chameleon-device-info`，分类 `developer`）
+- PcrGP 参考实现：`PandaGP3/pcrgp-device-info/`（`io.github.geekrepo-lab.pcrgp-device-info`，分类 `developer`）
 - 统一图标：每款设备信息 uApp 必须将 `shared/device-info-icon.svg` 原样复制到自身的 `assets/icon.svg`。
 - 帮助提示：每款设备信息 uApp 必须在顶部包含官方样式的黄色「使用帮助」框以及 📜 页头帮助按钮，说明该组件是演示如何读取设备信息的示例应用。
 
@@ -40,7 +41,7 @@
 ### 设备源码目录
 
 - `Chameleon-Ultra/` — Chameleon Ultra 源码（`catalog.json`、`chameleon-device-info/`）
-- `PandaGP3/` — PandaGP3 源码（`catalog.json`）
+- `PandaGP3/` — PcrGP（PandaGP3）源码（`catalog.json`、`pcrgp-device-info/`）
 - `GeekRepo-DevKit/` — GeekRepo-DevKit（ETHS）源码（`catalog.json`）
 - `KaGongFang/` — KaGongFang NFC Tool 源码（`catalog.json`）
 
@@ -71,6 +72,7 @@ When copying a sample to your own site, replace `plugin_id` with the reverse of 
 The first third-party uApp published on GitHub for each device must be a single-page **Device Info** component in the `developer` category (Development / Debugging). It reads and displays all publicly readable device information on one page as a read-only developer onboarding component, even when the official system settings page provides similar information. New device integrations and the first third-party uApp for any device must follow this rule.
 
 - Chameleon Ultra reference: `Chameleon-Ultra/chameleon-device-info/` (`io.github.geekrepo-lab.chameleon-device-info`, category `developer`)
+- PcrGP reference: `PandaGP3/pcrgp-device-info/` (`io.github.geekrepo-lab.pcrgp-device-info`, category `developer`)
 - Shared icon: every device info uApp must copy `shared/device-info-icon.svg` to its own `assets/icon.svg` unchanged.
 - Help tip: every device info uApp must include the official-style yellow `使用帮助` box at the top plus the 📜 header help button explaining that the component is an example app demonstrating how to read device information.
 
@@ -92,7 +94,7 @@ Standalone pages must run through the GeekRepo framework rather than implementin
 ### Device sources
 
 - `Chameleon-Ultra/` — Chameleon Ultra source (`catalog.json`, `chameleon-device-info/`)
-- `PandaGP3/` — PandaGP3 source (`catalog.json`)
+- `PandaGP3/` — PcrGP (PandaGP3) source (`catalog.json`, `pcrgp-device-info/`)
 - `GeekRepo-DevKit/` — GeekRepo-DevKit (ETHS) source (`catalog.json`)
 - `KaGongFang/` — KaGongFang NFC Tool source (`catalog.json`)
 
