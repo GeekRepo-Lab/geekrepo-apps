@@ -7,8 +7,6 @@ Open-source GeekRepo uApps, apps and components. Each device has its own reviewe
 This repository is maintained as a third-party developer example library. The sample components use the reverse of the current GitHub Pages host (`geekrepo-lab.github.io` → `io.github.geekrepo-lab`):
 
 - `Chameleon-Ultra/chameleon-device-info/manifest.json`: `io.github.geekrepo-lab.chameleon-device-info`
-- `Chameleon-Ultra/demo-uapp/manifest.json`: `io.github.geekrepo-lab.demo-uapp`
-- `Chameleon-Ultra/demo-uapp-2/manifest.json`: `io.github.geekrepo-lab.demo-uapp-2`
 
 When copying a sample to your own site, replace `plugin_id` with the reverse of your publishing domain (for example `io.github.<your-name>.<app>` or `com.mycompany.<app>`). Use lowercase reverse-domain identifiers with at least one dot; do not use the official reserved prefixes `eth.`, `geekrepo.`, or `fixeve.`. No server registration or approval is required.
 
@@ -37,7 +35,7 @@ Standalone pages must run through the GeekRepo framework rather than implementin
 
 ## Device sources
 
-- `Chameleon-Ultra/` — Chameleon Ultra source (`catalog.json`, `chameleon-device-info/`, `demo-uapp/`, `demo-uapp-2/`)
+- `Chameleon-Ultra/` — Chameleon Ultra source (`catalog.json`, `chameleon-device-info/`)
 - `PandaGP3/` — PandaGP3 source (`catalog.json`)
 - `GeekRepo-DevKit/` — GeekRepo-DevKit (ETHS) source (`catalog.json`)
 - `KaGongFang/` — KaGongFang NFC Tool source (`catalog.json`)
@@ -47,5 +45,4 @@ Each `catalog.json` lists components for its device; component manifests remain 
 After GitHub Pages is enabled, use:
 - Chameleon Ultra component source: `https://geekrepo-lab.github.io/geekrepo-apps/Chameleon-Ultra/catalog.json`
 - Chameleon Ultra first component (device info): `https://geekrepo-lab.github.io/geekrepo-apps/Chameleon-Ultra/chameleon-device-info/manifest.json`
-- Chameleon Ultra sample component: `https://geekrepo-lab.github.io/geekrepo-apps/Chameleon-Ultra/demo-uapp/manifest.json`
 - Device source base (for admin settings): `https://geekrepo-lab.github.io/geekrepo-apps/`
