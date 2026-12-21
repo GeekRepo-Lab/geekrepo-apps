@@ -17,6 +17,7 @@ When copying a sample to your own site, replace `plugin_id` with the reverse of 
 The first third-party uApp published on GitHub for each device must be a single-page **Device Info** component in the `developer` category (Development / Debugging). It reads and displays all publicly readable device information on one page as a read-only developer onboarding component, even when the official system settings page provides similar information. New device integrations and the first third-party uApp for any device must follow this rule.
 
 - Chameleon Ultra reference: `Chameleon-Ultra/chameleon-device-info/` (`io.github.geekrepo-lab.chameleon-device-info`, category `developer`)
+- Shared icon: every device info uApp must copy `shared/device-info-icon.svg` to its own `assets/icon.svg` unchanged.
 
 ## Device sources
 
