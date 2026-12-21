@@ -32,6 +32,7 @@ Standalone pages must run through the GeekRepo framework rather than implementin
 - The standalone launch URL carries a framework-issued launch credential. The page loads the public framework bootstrap `https://lab.geekrepo.com/static/bridge/eths_third_party_standalone.js`, exchanges the credential for a short-lived runtime token and the account's **authorized device profile list**, and loads the official framework i18n, Device Hub/Broker, device Profile, `eth_standalone_connect` and `eth_standalone_lang` modules.
 - Connection is verified again by the framework after the device is identified (authorized device serial / product entitlement / ban check), and device commands follow the framework third-party command policy. If the framework/account has no connection permission for the device, the connect entry is hidden or the connection is refused and closed; opening the GitHub Pages URL directly without a framework launch credential does not load device modules and cannot connect.
 - The header **connect** button (`eth-header-icon-btn--connect`) and standalone **language** dropdown (`🌐`) are provided by the framework modules, not by page-specific implementations. The page only keeps its component UI, read-only device-info task list and the official-style **Help** tip (`使用帮助` yellow box + 📜 icon).
+- When embedded, the page header reuses the official back-to-home behavior: a left `.eth-page-header-back` arrow plus clickable icon/title (`h2.is-back-home`) sends `eth-open-page` → `home`; the back entry is hidden when opened standalone.
 
 ## Device sources
 

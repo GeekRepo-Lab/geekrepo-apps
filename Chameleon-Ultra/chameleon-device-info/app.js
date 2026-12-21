@@ -140,6 +140,12 @@
       helpBtn.setAttribute('title', helpLabel);
       helpBtn.setAttribute('aria-label', helpLabel);
     }
+    var headerBack = el('headerBackBtn');
+    if (headerBack) {
+      var backLabel = t('backHome');
+      headerBack.setAttribute('title', backLabel);
+      headerBack.setAttribute('aria-label', backLabel);
+    }
     var tip = el('appTip');
     if (tip) tip.setAttribute('aria-label', t('helpTitle'));
     var closeBtn = el('appTipClose');
@@ -152,6 +158,11 @@
     document.body.setAttribute('data-theme', String(theme || 'light').toLowerCase() === 'dark' ? 'dark' : 'light');
   }
   function el(id) { return document.getElementById(id); }
+  function goHome() {
+    if (standalone) return;
+    try { window.parent.postMessage({ type: 'eth-open-page', page: 'home' }, PARENT_ORIGIN); }
+    catch (_) {}
+  }
   function errText(error) {
     if (!error) return 'ERROR';
     return error.message || error.code || String(error);
@@ -588,11 +599,7 @@
     backLabel.className = 'eth-bottom-nav-label';
     backBtn.appendChild(backIcon);
     backBtn.appendChild(backLabel);
-    backBtn.addEventListener('click', function () {
-      if (!embedded) return;
-      try { window.parent.postMessage({ type: 'eth-open-page', page: 'home' }, 'https://lab.geekrepo.com'); }
-      catch (_) {}
-    });
+    backBtn.addEventListener('click', goHome);
     navState.backBtn = backBtn;
     navState.backLabel = backLabel;
     nav.appendChild(backBtn);
@@ -627,6 +634,22 @@
     renderBottomNavTexts();
   }
 
+  function initHeaderBack() {
+    var row = el('pageTitleRow');
+    var backBtn = el('headerBackBtn');
+    if (!row || !backBtn) return;
+    if (standalone) {
+      backBtn.style.display = 'none';
+      return;
+    }
+    row.classList.add('is-back-home');
+    row.addEventListener('click', function (event) {
+      var target = event.target;
+      if (target && target.closest && target.closest('.eth-page-header-back, .cdi-header-icon, .eth-page-header-title')) {
+        goHome();
+      }
+    });
+  }
   function initHelp() {
     var tip = el('appTip');
     var helpBtn = el('helpBtn');
@@ -755,6 +778,7 @@
       }
     });
     initBottomNav();
+    initHeaderBack();
     initHelp();
     initOpenBrowserLink();
     applyTheme('light');
