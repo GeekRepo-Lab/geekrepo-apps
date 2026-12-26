@@ -17,7 +17,7 @@
     "closeHelp": "關閉使用說明",
     "frameworkRequired": "請從控制端點擊「在瀏覽器中開啟」進入，獨立頁需要框架授權後才能執行。",
     "permissionRequired": "目前帳號未開通該裝置的連線權限，無法連線裝置。",
-    "standaloneConnectHint": "請點擊右上角連接按鈕連接 PcrGP3 裝置，再點重新整理。",
+    "standaloneConnectHint": "請點擊頂部連接按鈕連接 PcrGP3 裝置，再點重新整理。",
     "statusIdle": "等待讀取",
     "statusReading": "讀取中",
     "statusConnected": "已連線",

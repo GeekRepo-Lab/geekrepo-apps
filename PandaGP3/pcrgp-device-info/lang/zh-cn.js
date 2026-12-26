@@ -17,7 +17,7 @@
     "closeHelp": "关闭使用帮助",
     "frameworkRequired": "请从控制端点击「在浏览器中打开」进入，独立页需要框架授权后才能运行。",
     "permissionRequired": "当前账号未开通该设备的连接权限，无法连接设备。",
-    "standaloneConnectHint": "请点击右上角连接按钮连接 PcrGP3 设备，再点击刷新。",
+    "standaloneConnectHint": "请点击顶部连接按钮连接 PcrGP3 设备，再点击刷新。",
     "statusIdle": "等待读取",
     "statusReading": "读取中",
     "statusConnected": "已连接",

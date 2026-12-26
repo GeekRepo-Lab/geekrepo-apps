@@ -17,7 +17,7 @@
     "closeHelp": "Close help",
     "frameworkRequired": "Open this page from the controller via Open in Browser; the standalone page requires framework authorization to run.",
     "permissionRequired": "This account has no connection permission for the device and cannot connect.",
-    "standaloneConnectHint": "Click the top-right connect button to connect PcrGP3, then click Refresh.",
+    "standaloneConnectHint": "Click the connect button in the header to connect PcrGP3, then click Refresh.",
     "statusIdle": "Waiting to read",
     "statusReading": "Reading",
     "statusConnected": "Connected",
