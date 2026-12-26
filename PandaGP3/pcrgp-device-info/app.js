@@ -6,6 +6,12 @@
   var standalone = !!(window.parent === window);
   var SCOPE = 'pcrgp_device_info';
   var PARENT_ORIGIN = 'https://lab.geekrepo.com';
+  try {
+    var ancestors = window.location && window.location.ancestorOrigins;
+    if (ancestors && ancestors.length && ancestors[0] && ancestors[0] !== 'null') {
+      PARENT_ORIGIN = String(ancestors[0]).replace(/\/+$/, '');
+    }
+  } catch (_) {}
   if (bridge) bridge.init({ parentOrigin: PARENT_ORIGIN, timeoutMs: 60000 });
 
   var TASKS = [
@@ -699,7 +705,7 @@
       } else {
         if (!bridge || typeof bridge.state !== 'function') throw { code: 'NOT_EMBEDDED' };
         try {
-          ctx = await bridge.state();
+          ctx = await bridge.state({ timeout: 8000 });
           state.platform = ctx && ctx.platform ? String(ctx.platform).toLowerCase() : '';
           renderFooter();
         } catch (error) {
