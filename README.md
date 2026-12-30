@@ -45,6 +45,7 @@
 - `GeekRepo-DevKit/` — GeekRepo-DevKit（ETHS）源码（`catalog.json`）
 - `KaGongFang/` — KaGongFang NFC Tool 源码（`catalog.json`）
 - `AmiLoop/` — AmiLoop 源码（`catalog.json`）
+- `Proxmark3/` — Proxmark3 源码（`catalog.json`）
 
 各 `catalog.json` 列出对应设备的组件；组件 manifest 保留在各自的子目录中。
 
@@ -99,6 +100,7 @@ Standalone pages must run through the GeekRepo framework rather than implementin
 - `GeekRepo-DevKit/` — GeekRepo-DevKit (ETHS) source (`catalog.json`)
 - `KaGongFang/` — KaGongFang NFC Tool source (`catalog.json`)
 - `AmiLoop/` — AmiLoop source (`catalog.json`)
+- `Proxmark3/` — Proxmark3 source (`catalog.json`)
 
 Each `catalog.json` lists components for its device; component manifests remain in their own subdirectories.
 
