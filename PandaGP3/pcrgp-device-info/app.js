@@ -749,6 +749,40 @@
     }
   }
 
+  function applyPushedState(ctx) {
+    if (!ctx || typeof ctx !== 'object') return;
+    var prevConnected = !!(state.context && state.context.connected && state.context.profileId === 'pcrgp');
+    state.platform = ctx.platform ? String(ctx.platform).toLowerCase() : state.platform;
+    state.errorKey = '';
+    state.errorDetail = '';
+    state.context = {
+      allowed: ctx.allowed !== false,
+      connected: !!ctx.connected,
+      transport: ctx.transport || '',
+      profileId: ctx.profileId || '',
+      reason: ctx.reason || '',
+      platform: ctx.platform || ''
+    };
+    renderFooter();
+    var connected = !!(state.context.connected && state.context.profileId === 'pcrgp');
+    if (!connected) {
+      refreshToken++;
+      state.busy = false;
+      state.results = {};
+      state.generatedAt = '';
+      state.progress = '';
+      renderAll();
+      return;
+    }
+    if (!prevConnected) {
+      renderAll();
+      void refresh();
+      return;
+    }
+    if (!state.busy) renderAll();
+    else renderStatus();
+  }
+
   function copyFallback(text) {
     var area = document.createElement('textarea');
     area.value = text;
@@ -1101,6 +1135,12 @@
       if (data.type === 'eth-lang') {
         var next = normalizeLang(data.lang);
         if (next !== currentLang) { currentLang = next; applyI18n(); }
+        return;
+      }
+      if (data.type === 'eths-third-party-state' && !standalone) {
+        if (event.source !== window.parent) return;
+        if (PARENT_ORIGIN && event.origin !== PARENT_ORIGIN) return;
+        applyPushedState(data.state);
       }
     });
     initBottomNav();

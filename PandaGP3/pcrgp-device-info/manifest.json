@@ -19,7 +19,7 @@
       "en_US": "Third-party uApp developer example: read-only PcrGP3 ASCII shell commands through the official bridge, showing the firmware banner and version, active slot and group, card type/config, memory size, UID length and current UID, UID/SAK/GDM/auto-change/firewall/threshold/history settings, button actions and nickname on one page, plus capability tags derived from successful read-only queries, with refresh and copy JSON report; no device configuration is modified."
     },
     "author": "GeekRepo Lab",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "category": "developer",
     "license": {
       "spdx": "AGPL-3.0-only",
