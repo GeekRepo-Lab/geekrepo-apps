@@ -1211,6 +1211,38 @@
     updateButtons();
     renderFooter();
   }
+  function applyPushedContext(ctx) {
+    if (!ctx || typeof ctx !== 'object') return;
+    var wasConnected = hasConnectedContext();
+    state.context = {
+      allowed: ctx.allowed !== false,
+      connected: !!ctx.connected,
+      transport: ctx.transport || '',
+      profileId: ctx.profileId || '',
+      reason: ctx.reason || '',
+      platform: ctx.platform || ''
+    };
+    state.platform = ctx.platform ? String(ctx.platform).toLowerCase() : '';
+    state.bridgeError = '';
+    renderFooter();
+    var nowConnected = hasConnectedContext();
+    if (wasConnected && !nowConnected) {
+      state.token++;
+      state.op = null;
+      if (!state.localFile) {
+        state.authed = false;
+        state.cardStale = true;
+      }
+      setBusy(false);
+      setProgress(null);
+      log(t('logDisconnected'), 'warn');
+      renderCard();
+      renderPages();
+    } else if (!wasConnected && nowConnected) {
+      log(t('logConnected'));
+    }
+    syncConnectionState();
+  }
   function onDisconnected() {
     state.token++;
     state.op = null;
@@ -1674,6 +1706,12 @@
       if (data.type === 'eth-lang') {
         var next = normalizeLang(data.lang);
         if (next !== currentLang) { currentLang = next; applyI18n(); }
+        return;
+      }
+      if (data.type === 'eths-third-party-state' && !standalone) {
+        if (event.source !== window.parent) return;
+        if (PARENT_ORIGIN && event.origin !== PARENT_ORIGIN) return;
+        applyPushedContext(data.state);
       }
     });
     window.addEventListener('focus', function () { if (!standalone) void refreshContext().then(syncConnectionState); });

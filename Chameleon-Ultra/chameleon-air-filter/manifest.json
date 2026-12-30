@@ -20,7 +20,7 @@
     },
     "author": "GeekRepo Lab",
     "acknowledgements": "Flamingo-tech (https://github.com/Flamingo-tech) — Xiaomi air purifier filter reverse engineering",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "rfid",
     "license": {
       "spdx": "AGPL-3.0-only",
