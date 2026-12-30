@@ -4,6 +4,9 @@
   "apps": [
     {
       "manifest": "chameleon-device-info/manifest.json"
+    },
+    {
+      "manifest": "chameleon-air-filter/manifest.json"
     }
   ]
 }

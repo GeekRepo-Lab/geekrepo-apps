@@ -1,0 +1,48 @@
+{
+  "plugin_id": "io.github.geekrepo-lab.chameleon-air-filter",
+  "device": "chameleon",
+  "web_host_abi": "1.0",
+  "market": {
+    "title": {
+      "zh_CN": "空气滤芯读写",
+      "zh_TW": "空氣濾芯讀寫",
+      "en_US": "Air Filter Read & Write"
+    },
+    "summary": {
+      "zh_CN": "读取并解析小米空气净化器滤芯 NFC 标签，重置使用计数并导出原始镜像。",
+      "zh_TW": "讀取並解析小米空氣清淨機濾芯 NFC 標籤，重設使用計數並匯出原始映像。",
+      "en_US": "Read and parse Xiaomi air purifier filter NFC tags, reset the usage counter and export the raw image."
+    },
+    "description": {
+      "zh_CN": "第三方 Chameleon Ultra 扩展组件：扫描空气净化器滤芯的 NTAG213 标签，按 7 字节 UID 派生 SHA-1 密码并自动完成 PWD_AUTH 认证，读取全部 45 页并解析 UID、产品码、制造时间、序列号、使用计数、派生密码、PACK 与 AUTH0/ACCESS 配置。仅提供「重置使用计数」，认证成功并确认后只写第 8 页为 00 00 00 00 并回读校验。控制端内嵌运行时导出保存到卡包（hf.ntag.213），独立页导出到本机；已认证导出时自动按 UID 派生补齐只写 PWD 页 43、按认证响应补齐 PACK 页 44；导入可从卡包或本地选择 45 页 NTAG213 镜像查看解析（仅查看模式，重置需重新扫描标签）。支持机型：小米空气净化器 3H/3C、4/4 Lite/4 Pro、Pro/Pro H 等 NTAG213 + UID 派生密码方案滤芯（社区实机验证 4、4 Pro；产品码 AP11/JDA0/JD26）；1/2/2S/3 等旧款或其他标签方案不支持，认证失败即停止且不写入任何页。标签内只有使用计数，不包含设备端剩余寿命百分比。",
+      "zh_TW": "第三方 Chameleon Ultra 擴充元件：掃描空氣清淨機濾芯的 NTAG213 標籤，依 7 位元組 UID 派生 SHA-1 密碼並自動完成 PWD_AUTH 認證，讀取全部 45 頁並解析 UID、產品碼、製造時間、序號、使用計數、派生密碼、PACK 與 AUTH0/ACCESS 設定。僅提供「重設使用計數」，認證成功並確認後只寫第 8 頁為 00 00 00 00 並回讀驗證。控制端內嵌執行時匯出儲存到卡包（hf.ntag.213），獨立頁匯出到本機；已認證匯出時自動依 UID 派生補齊只寫 PWD 頁 43、依認證回應補齊 PACK 頁 44；匯入可從卡包或本機選擇 45 頁 NTAG213 映像檢視解析（僅檢視模式，重設需重新掃描標籤）。支援機型：小米空氣清淨機 3H/3C、4/4 Lite/4 Pro、Pro/Pro H 等 NTAG213 + UID 派生密碼方案濾芯（社群實機驗證 4、4 Pro；產品碼 AP11/JDA0/JD26）；1/2/2S/3 等舊款或其他標籤方案不支援，認證失敗即停止且不寫入任何頁。標籤內只有使用計數，不包含裝置端剩餘壽命百分比。",
+      "en_US": "Third-party Chameleon Ultra extension component: scan the NTAG213 tag of an air purifier filter, derive the SHA-1 password from the 7-byte UID, authenticate with PWD_AUTH automatically, read all 45 pages and parse the UID, product code, manufacturing timestamp, serial number, usage counter, derived password, PACK and AUTH0/ACCESS configuration. Only \"Reset usage counter\" writes: after successful authentication and confirmation it writes page 8 as 00 00 00 00 and verifies by reading back. In the embedded control-side view, export saves to the Card Pack (hf.ntag.213); in the standalone page, export saves as a local file. Authenticated exports fill write-only page 43 from the UID-derived password and page 44 from the authentication PACK. Import loads a 45-page NTAG213 image from the Card Pack or a local file for review and parsing (view-only; rescan a tag to reset). Supported models: Xiaomi Air Purifier 3H/3C, 4/4 Lite/4 Pro, Pro/Pro H and other filters using the NTAG213 + UID-derived password scheme (4 and 4 Pro verified on real devices by the community; product codes AP11/JDA0/JD26). Older 1/2/2S/3 models or different tag schemes are not supported; a failed authentication stops without writing. The tag stores only the usage counter, not the device-side remaining life percentage."
+    },
+    "author": "GeekRepo Lab",
+    "acknowledgements": "Flamingo-tech (https://github.com/Flamingo-tech) — Xiaomi air purifier filter reverse engineering",
+    "version": "1.0.0",
+    "category": "rfid",
+    "license": {
+      "spdx": "AGPL-3.0-only",
+      "name": "AGPL-3.0",
+      "open_source": true
+    },
+    "project_url": "https://github.com/GeekRepo-Lab/geekrepo-apps/tree/main/Chameleon-Ultra/chameleon-air-filter",
+    "backup_project_url": "https://gitee.com/GeekRepo/geekrepo-apps/tree/main/Chameleon-Ultra/chameleon-air-filter",
+    "icon_class": "eth-icon-ble",
+    "screenshots": {
+      "uapp": [
+        "assets/uapp_shot_1.webp"
+      ]
+    },
+    "uapp": {
+      "entry": "index.html",
+      "required_commands": [
+        "chameleonultra:1001",
+        "chameleonultra:1002",
+        "chameleonultra:2000",
+        "chameleonultra:2010"
+      ]
+    }
+  }
+}

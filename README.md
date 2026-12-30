@@ -11,6 +11,7 @@
 本仓库作为第三方开发者示例库维护。示例组件使用当前 GitHub Pages 主机域名反写（`geekrepo-lab.github.io` → `io.github.geekrepo-lab`）：
 
 - `Chameleon-Ultra/chameleon-device-info/manifest.json`：`io.github.geekrepo-lab.chameleon-device-info`
+- `Chameleon-Ultra/chameleon-air-filter/manifest.json`：`io.github.geekrepo-lab.chameleon-air-filter`（AGPL-3.0，空气滤芯读写）
 
 将示例复制到你自己的站点时，请把 `plugin_id` 替换为你发布域名的反写（例如 `io.github.<your-name>.<app>` 或 `com.mycompany.<app>`）。请使用至少包含一个点的小写反向域名标识符；不要使用官方保留前缀 `eth.`、`geekrepo.` 或 `fixeve.`。无需在服务端注册或审批。
 
@@ -40,7 +41,7 @@
 
 ### 设备源码目录
 
-- `Chameleon-Ultra/` — Chameleon Ultra 源码（`catalog.json`、`chameleon-device-info/`）
+- `Chameleon-Ultra/` — Chameleon Ultra 源码（`catalog.json`、`chameleon-device-info/`、`chameleon-air-filter/`）
 - `PandaGP3/` — PcrGP3（PandaGP3）源码（`catalog.json`、`pcrgp-device-info/`）
 - `GeekRepo-DevKit/` — GeekRepo-DevKit（ETHS）源码（`catalog.json`）
 - `KaGongFang/` — KaGongFang NFC Tool 源码（`catalog.json`）
@@ -53,6 +54,7 @@
 
 - Chameleon Ultra 组件源码：`https://geekrepo-lab.github.io/geekrepo-apps/Chameleon-Ultra/catalog.json`
 - Chameleon Ultra 首款组件（设备信息）：`https://geekrepo-lab.github.io/geekrepo-apps/Chameleon-Ultra/chameleon-device-info/manifest.json`
+- Chameleon Ultra 空气滤芯读写：`https://geekrepo-lab.github.io/geekrepo-apps/Chameleon-Ultra/chameleon-air-filter/manifest.json`
 - 设备源码根地址（用于后台设置）：`https://geekrepo-lab.github.io/geekrepo-apps/`
 
 [返回顶部](#geekrepo-apps)
@@ -66,6 +68,7 @@ Open-source GeekRepo uApps, apps and components. Each device has its own reviewe
 This repository is maintained as a third-party developer example library. The sample components use the reverse of the current GitHub Pages host (`geekrepo-lab.github.io` → `io.github.geekrepo-lab`):
 
 - `Chameleon-Ultra/chameleon-device-info/manifest.json`: `io.github.geekrepo-lab.chameleon-device-info`
+- `Chameleon-Ultra/chameleon-air-filter/manifest.json`: `io.github.geekrepo-lab.chameleon-air-filter` (AGPL-3.0, Air Filter Read & Write)
 
 When copying a sample to your own site, replace `plugin_id` with the reverse of your publishing domain (for example `io.github.<your-name>.<app>` or `com.mycompany.<app>`). Use lowercase reverse-domain identifiers with at least one dot; do not use the official reserved prefixes `eth.`, `geekrepo.`, or `fixeve.`. No server registration or approval is required.
 
@@ -95,7 +98,7 @@ Standalone pages must run through the GeekRepo framework rather than implementin
 
 ### Device sources
 
-- `Chameleon-Ultra/` — Chameleon Ultra source (`catalog.json`, `chameleon-device-info/`)
+- `Chameleon-Ultra/` — Chameleon Ultra source (`catalog.json`, `chameleon-device-info/`, `chameleon-air-filter/`)
 - `PandaGP3/` — PcrGP3 (PandaGP3) source (`catalog.json`, `pcrgp-device-info/`)
 - `GeekRepo-DevKit/` — GeekRepo-DevKit (ETHS) source (`catalog.json`)
 - `KaGongFang/` — KaGongFang NFC Tool source (`catalog.json`)
@@ -107,6 +110,7 @@ Each `catalog.json` lists components for its device; component manifests remain 
 After GitHub Pages is enabled, use:
 - Chameleon Ultra component source: `https://geekrepo-lab.github.io/geekrepo-apps/Chameleon-Ultra/catalog.json`
 - Chameleon Ultra first component (device info): `https://geekrepo-lab.github.io/geekrepo-apps/Chameleon-Ultra/chameleon-device-info/manifest.json`
+- Chameleon Ultra Air Filter Read & Write: `https://geekrepo-lab.github.io/geekrepo-apps/Chameleon-Ultra/chameleon-air-filter/manifest.json`
 - Device source base (for admin settings): `https://geekrepo-lab.github.io/geekrepo-apps/`
 
 [Back to top](#geekrepo-apps)

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空气滤芯读写</title>
+<link rel="stylesheet" href="https://lab.geekrepo.com/static/sdk/eths_uapp.css?v=2026-12-20-sdk-v278">
+<link rel="stylesheet" href="https://lab.geekrepo.com/static/runtime/widgets/eth_bottom_nav.css?v=2026-12-20-sdk-v278">
+<link rel="stylesheet" href="https://lab.geekrepo.com/static/runtime/widgets/eth_app_tip.css?v=2026-12-20-sdk-v278">
+<link rel="stylesheet" href="https://lab.geekrepo.com/static/runtime/widgets/eth_scroll_fade.css?v=20260911-scroll-fade-js-v1">
+<link rel="stylesheet" href="styles.css?v=20261230-air-filter-v1">
+<script>
+window.ETH_I18N_LANG = {
+  scope: 'chameleon_air_filter',
+  basePath: 'lang/',
+  version: '20261230-air-filter-v1',
+  afterApply: function () { if (window.__AF_AFTER_LANG) window.__AF_AFTER_LANG(); }
+};
+window.__AF_I18N = {};
+window.ethRegisterI18n = function (scope, tag, dict) {
+  if (scope === 'chameleon_air_filter' && dict && typeof dict === 'object') window.__AF_I18N[tag] = dict;
+};
+</script>
+<script src="https://lab.geekrepo.com/site-config.php?v=20261221-thirdparty-safe-config-v1&amp;scope=thirdparty"></script>
+<script src="lang/zh-cn.js?v=20261230-air-filter-v1"></script>
+<script src="lang/zh-tw.js?v=20261230-air-filter-v1"></script>
+<script src="lang/en-us.js?v=20261230-air-filter-v1"></script>
+<script src="https://lab.geekrepo.com/static/bridge/eths_third_party_bridge.js?v=20261227-theme-tokens-v1"></script>
+<script src="https://lab.geekrepo.com/static/bridge/eths_third_party_standalone.js?v=20261222-standalone-unauth-v1"></script>
+</head>
+<body class="nt-shell caf-shell" data-device="chameleon" data-plugin-id="io.github.geekrepo-lab.chameleon-air-filter" data-i18n-scope="chameleon_air_filter">
+<main class="eth-page">
+  <aside class="eth-app-tip" id="appTip" role="region" aria-label="使用帮助">
+    <div class="eth-app-tip__content">
+      <h2 class="eth-app-tip__title">
+        <span class="eth-app-tip__icon" aria-hidden="true">?</span>
+        <span class="eth-app-tip__title-text" data-i18n="helpTitle">使用帮助</span>
+      </h2>
+      <p class="eth-app-tip__text eth-scroll-fade-y" id="appTipText"></p>
+    </div>
+    <button class="eth-app-tip__close" id="appTipClose" type="button" aria-label="关闭使用帮助">×</button>
+  </aside>
+
+  <section class="eth-page-header eth-page-header--with-actions eth-page-header--component eth-has-actions">
+    <div class="eth-page-header-main eth-has-actions">
+      <div class="eth-page-header-copy">
+        <h2 id="pageTitleRow">
+          <button class="eth-page-header-back" id="headerBackBtn" type="button" aria-label="返回首页" title="返回首页"></button>
+          <span class="eth-mask-icon eth-page-header-icon caf-header-icon" aria-hidden="true"></span>
+          <span class="eth-page-header-title" data-i18n="pageTitle">空气滤芯读写</span>
+        </h2>
+      </div>
+      <div class="eth-page-header-icons">
+        <button class="eth-header-icon-btn eth-header-icon-btn--help" id="helpBtn" type="button" aria-label="使用帮助" title="使用帮助">📜</button>
+        <button class="eth-header-icon-btn eth-header-icon-btn--appinfo" id="appInfoBtn" type="button" aria-label="应用信息" title="应用信息">📦</button>
+        <a class="eth-header-icon-btn eth-header-icon-btn--open-browser" id="openBrowserBtn" href="https://geekrepo-lab.github.io/geekrepo-apps/Chameleon-Ultra/chameleon-air-filter/index.html" target="_blank" rel="noopener noreferrer" aria-label="在浏览器中打开" title="在浏览器中打开">↗️</a>
+      </div>
+      <div class="eth-page-header-actions">
+        <button class="btn primary eth-page-header-action-btn" id="xfScan" type="button" data-i18n="scanTag">扫描标签</button>
+        <button class="btn eth-page-header-action-btn" id="xfClear" type="button" data-i18n="clearData">清除数据</button>
+      </div>
+    </div>
+    <p class="eth-page-header-desc" data-i18n="pageSubtitle">读取并解析小米滤芯标签，重置使用计数。</p>
+  </section>
+
+  <div class="eth-page-status" id="statusBar"><span class="eth-page-status-text" id="statusText">—</span><i class="eth-page-status-progress" id="statusProgress" hidden></i></div>
+
+  <div class="caf-scroll-wrap" id="contentWrap">
+  <section class="nt-layout caf-layout" id="content">
+    <section class="nt-panel nt-card-panel" id="cardPanel">
+      <div class="nt-panel-head">
+        <h2 data-i18n="cardTitle">滤芯信息</h2>
+        <span class="nt-badge" id="xfCardType">—</span>
+      </div>
+      <div class="nt-panel-body">
+        <dl class="nt-kv">
+          <dt data-i18n="uid">UID</dt><dd id="xfUid">—</dd>
+          <dt data-i18n="type">类型</dt><dd id="xfType">—</dd>
+          <dt data-i18n="productCode">产品码</dt><dd id="xfProduct">—</dd>
+          <dt data-i18n="timestamp">制造时间</dt><dd id="xfTimestamp">—</dd>
+          <dt data-i18n="serial">序列号</dt><dd id="xfSerial">—</dd>
+          <dt data-i18n="usageCount">使用计数</dt><dd id="xfUsage">—</dd>
+          <dt data-i18n="usageState">状态</dt><dd id="xfState">—</dd>
+          <dt data-i18n="derivedPwd">派生密码</dt><dd id="xfPwd">—</dd>
+          <dt data-i18n="pack">PACK</dt><dd id="xfPack">—</dd>
+        </dl>
+        <p class="nt-hint xf-warn-hint" id="xfProductWarn" hidden data-i18n="productUnknownHint"></p>
+        <p class="nt-hint" data-i18n="resetHint">扫描时按 UID 派生密码自动认证并读取全部页；重置只写入第 8 页使用计数，写前需确认，写后回读校验。</p>
+        <button class="btn danger nt-format-btn" id="xfReset" type="button" data-i18n="resetCounter" disabled>重置使用计数</button>
+      </div>
+    </section>
+    <section class="nt-panel nt-pages-panel" id="pagesPanel">
+      <div class="nt-panel-head nt-data-head">
+        <div class="nd-title-wrap">
+          <h2 data-i18n="pagesTitle">数据页</h2>
+          <div class="nd-import-name" id="xfImportName" hidden></div>
+        </div>
+        <div class="nt-data-actions">
+          <button class="btn" id="xfImport" type="button" data-i18n="importFile">导入 .ntag</button>
+          <button class="btn" id="xfExport" type="button" data-i18n="exportFile" disabled>导出 .ntag</button>
+          <input id="xfFile" type="file" accept=".ntag,.bin" hidden>
+        </div>
+      </div>
+      <div class="nt-pages-body">
+        <div class="nt-pages eth-scroll-fade-y" id="xfPages">
+          <div class="nt-empty" id="xfPagesEmpty" data-i18n="pagesEmpty">扫描并读取标签后显示数据页。</div>
+        </div>
+      </div>
+      <div class="nt-data-status"><span class="nt-count" id="xfPagesMeta"></span><span class="nt-card-state" id="xfCardState"></span></div>
+    </section>
+    <section class="nt-panel nt-config-panel" id="configPanel">
+      <div class="nt-panel-head">
+        <h2 data-i18n="cfgTitle">标签参数</h2>
+        <span class="nt-badge" data-i18n="cfgReadonly">只读</span>
+      </div>
+      <div class="nt-panel-body">
+        <div class="nt-cfg-list">
+          <div class="nt-cfg-item">
+            <div class="nt-cfg-row"><span class="nt-cfg-name">AUTH0</span><span class="nt-cfg-val" id="xfCfgAuth0">—</span></div>
+            <p class="nt-cfg-desc" data-i18n="cfgHelpAuth0">密码验证起始页；FF 或高于用户末页表示未启用密码保护。</p>
+          </div>
+          <div class="nt-cfg-item">
+            <div class="nt-cfg-row"><span class="nt-cfg-name">PROT</span><span class="nt-cfg-val" id="xfCfgProt">—</span></div>
+            <p class="nt-cfg-desc" data-i18n="cfgHelpProt">0：仅写需要密码；1：读和写都需要密码。</p>
+          </div>
+          <div class="nt-cfg-item">
+            <div class="nt-cfg-row"><span class="nt-cfg-name">CFGLCK</span><span class="nt-cfg-val" id="xfCfgCfglck">—</span></div>
+            <p class="nt-cfg-desc" data-i18n="cfgHelpCfglck">1 表示配置页已锁定，AUTH0/PROT 等不可再改；PWD/PACK 仍可写。</p>
+          </div>
+          <div class="nt-cfg-item">
+            <div class="nt-cfg-row"><span class="nt-cfg-name">AUTHLIM</span><span class="nt-cfg-val" id="xfCfgAuthlim">—</span></div>
+            <p class="nt-cfg-desc" data-i18n="cfgHelpAuthlim">连续认证失败上限，达到后认证锁定；0 表示不限次数。</p>
+          </div>
+          <div class="nt-cfg-item">
+            <div class="nt-cfg-row"><span class="nt-cfg-name" data-i18n="cfgPwdName">PWD</span><span class="nt-cfg-val" id="xfCfgPwd">—</span></div>
+            <p class="nt-cfg-desc" data-i18n="cfgHelpPwd">PWD 为只写页，READ 固定回读 00h；回读非零时与 UID 派生密码对比。</p>
+          </div>
+          <div class="nt-cfg-item">
+            <div class="nt-cfg-row"><span class="nt-cfg-name" data-i18n="cfgPackName">PACK</span><span class="nt-cfg-val" id="xfCfgPack">—</span></div>
+            <p class="nt-cfg-desc" data-i18n="cfgHelpPack">PACK 为只写页，认证成功时由标签返回；页 44 回读固定 00h。</p>
+          </div>
+          <div class="nt-cfg-item">
+            <div class="nt-cfg-row"><span class="nt-cfg-name" data-i18n="cfgUsageName">计数原始值</span><span class="nt-cfg-val" id="xfCfgUsage">—</span></div>
+            <p class="nt-cfg-desc" data-i18n="cfgHelpUsage">第 8 页 4 字节小端无符号整数，随使用递增；写 00 00 00 00 即重置为 0。</p>
+          </div>
+        </div>
+        <p class="nt-hint nt-cfg-footnote" data-i18n="cfgFootnote">剩余寿命百分比由净化器计算，标签内只有使用计数，无法读出百分比。</p>
+      </div>
+    </section>
+    <section class="nt-panel nt-log-panel" id="logPanel">
+      <div class="nt-panel-head">
+        <div class="nt-log-title-group" id="xfLogTitleGroup">
+          <h2 data-i18n="logTitle">操作日志</h2>
+        </div>
+        <div class="nt-log-actions">
+          <button class="btn" id="xfLogCopy" type="button" data-i18n="copyLog">复制日志</button>
+          <button class="btn" id="xfLogClear" type="button" data-i18n="clearLog">清空日志</button>
+        </div>
+      </div>
+      <div class="nt-log-wrap"><div class="dev-log" id="xfLog" role="log" aria-live="polite"></div></div>
+    </section>
+  </section>
+  </div>
+  <div class="eth-page-footer" id="siteFooter" style="display:none"></div>
+</main>
+<nav class="eth-bottom-nav" id="bottomNav" aria-label="底部导航"></nav>
+<script src="https://lab.geekrepo.com/static/runtime/widgets/eth_scroll_fade.js?v=20260911-scroll-fade-js-v1"></script>
+<script src="model.js?v=20261230-air-filter-v1"></script>
+<script src="app.js?v=20261230-air-filter-v1"></script>
+</body>
+</html>
