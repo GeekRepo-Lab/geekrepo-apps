@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
 (function (root, factory) {
   'use strict';
   var api = factory();

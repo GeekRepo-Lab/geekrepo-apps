@@ -6,12 +6,16 @@
 
 开源 GeekRepo uApp、应用与组件仓库。每款设备拥有独立的已审核组件源码目录与 `catalog.json`。
 
+### 许可
+
+本仓库现有全部文件与组件采用 GNU Affero General Public License v3.0（`AGPL-3.0-only`）授权，完整条款见根目录 `LICENSE`；各组件 `manifest.json` 的 `license` 字段统一为 `AGPL-3.0-only`，自研源码文件头附 `SPDX-License-Identifier: AGPL-3.0-only`。
+
 ### 插件 ID
 
 本仓库作为第三方开发者示例库维护。示例组件使用当前 GitHub Pages 主机域名反写（`geekrepo-lab.github.io` → `io.github.geekrepo-lab`）：
 
 - `Chameleon-Ultra/chameleon-device-info/manifest.json`：`io.github.geekrepo-lab.chameleon-device-info`
-- `Chameleon-Ultra/chameleon-air-filter/manifest.json`：`io.github.geekrepo-lab.chameleon-air-filter`（AGPL-3.0，空气滤芯读写）
+- `Chameleon-Ultra/chameleon-air-filter/manifest.json`：`io.github.geekrepo-lab.chameleon-air-filter`（空气滤芯读写）
 
 将示例复制到你自己的站点时，请把 `plugin_id` 替换为你发布域名的反写（例如 `io.github.<your-name>.<app>` 或 `com.mycompany.<app>`）。请使用至少包含一个点的小写反向域名标识符；不要使用官方保留前缀 `eth.`、`geekrepo.` 或 `fixeve.`。无需在服务端注册或审批。
 
@@ -63,12 +67,16 @@
 
 Open-source GeekRepo uApps, apps and components. Each device has its own reviewed component source directory and `catalog.json`.
 
+### License
+
+All existing files and components in this repository are licensed under the GNU Affero General Public License v3.0 (`AGPL-3.0-only`). The full terms are in the root `LICENSE`; every component `manifest.json` declares `AGPL-3.0-only`, and self-authored source files carry `SPDX-License-Identifier: AGPL-3.0-only` in their headers.
+
 ### Plugin IDs
 
 This repository is maintained as a third-party developer example library. The sample components use the reverse of the current GitHub Pages host (`geekrepo-lab.github.io` → `io.github.geekrepo-lab`):
 
 - `Chameleon-Ultra/chameleon-device-info/manifest.json`: `io.github.geekrepo-lab.chameleon-device-info`
-- `Chameleon-Ultra/chameleon-air-filter/manifest.json`: `io.github.geekrepo-lab.chameleon-air-filter` (AGPL-3.0, Air Filter Read & Write)
+- `Chameleon-Ultra/chameleon-air-filter/manifest.json`: `io.github.geekrepo-lab.chameleon-air-filter` (Air Filter Read & Write)
 
 When copying a sample to your own site, replace `plugin_id` with the reverse of your publishing domain (for example `io.github.<your-name>.<app>` or `com.mycompany.<app>`). Use lowercase reverse-domain identifiers with at least one dot; do not use the official reserved prefixes `eth.`, `geekrepo.`, or `fixeve.`. No server registration or approval is required.
 

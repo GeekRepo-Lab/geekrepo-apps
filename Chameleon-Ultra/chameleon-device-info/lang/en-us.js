@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
 (function(){
   'use strict';
   window.ethRegisterI18n('chameleon_device_info', 'en_US', {
