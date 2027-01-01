@@ -240,6 +240,13 @@ button.eth-header-icon-btn {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.caf-dialog-hint-rows { display: flex; flex-direction: column; gap: 6px; }
+.caf-dialog-hint-rows[hidden] { display: none; }
+.caf-dialog-hint-row { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.6; }
+.caf-dialog-hint-label { flex: 0 0 72px; color: var(--eth-muted, #909399); }
+.caf-dialog-hint-value { flex: 1 1 auto; min-width: 0; color: var(--eth-text, #303133); word-break: break-word; }
+body[data-theme="dark"] .caf-dialog-hint-value { color: var(--eth-text, #e7eaf0); }
+body[data-theme="dark"] .caf-dialog-hint-label { color: var(--eth-muted, #a3a6ad); }
 body[data-theme="dark"] .caf-dialog-body-text { color: var(--eth-text, #e7eaf0); }
 
 /* ===== App info dialog ===== */

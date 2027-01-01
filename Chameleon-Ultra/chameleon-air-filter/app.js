@@ -875,6 +875,25 @@
     renderPages();
   }
 
+  /* 点击遮罩关闭：按下与松开都必须在遮罩上，避免在对话框内选中文字后拖到窗外松手时误关闭。 */
+  function bindOverlayDismiss(overlay, onDismiss) {
+    var press = false;
+    var release = false;
+    overlay.addEventListener('pointerdown', function (event) {
+      press = event.target === overlay;
+      release = false;
+    });
+    overlay.addEventListener('pointerup', function (event) {
+      release = event.target === overlay;
+    });
+    overlay.addEventListener('click', function (event) {
+      var dismiss = press && release && event.target === overlay;
+      press = false;
+      release = false;
+      if (dismiss) onDismiss();
+    });
+  }
+
   /* ---------- confirm / choice dialog ---------- */
   var dialogOverlay = null;
   var dialogState = null;
@@ -887,9 +906,9 @@
     overlay.innerHTML = '<div class="eth-app-info-dialog" role="dialog" aria-modal="true">'
       + '<div class="eth-app-info-titlebar"><h3 class="caf-dialog-title"></h3>'
       + '<button type="button" class="eth-app-info-close" aria-label=""></button></div>'
-      + '<div class="eth-app-info-body"><p class="caf-dialog-body-text"></p></div>'
+      + '<div class="eth-app-info-body"><p class="caf-dialog-body-text"></p><div class="caf-dialog-hint-rows"></div></div>'
       + '<div class="caf-dialog-buttons"></div></div>';
-    overlay.addEventListener('click', function (event) { if (event.target === overlay) closeDialog(false); });
+    bindOverlayDismiss(overlay, function () { closeDialog(false); });
     overlay.querySelector('.eth-app-info-close').addEventListener('click', function () { closeDialog(false); });
     document.body.appendChild(overlay);
     dialogOverlay = overlay;
@@ -909,7 +928,25 @@
     closeBtn.setAttribute('aria-label', t('appInfoClose'));
     var bodyEl = dialogOverlay.querySelector('.caf-dialog-body-text');
     bodyEl.textContent = body || '';
-    bodyEl.hidden = !body;
+    var rows = typeof cfg.hintRows === 'function' ? cfg.hintRows() : cfg.hintRows;
+    rows = Array.isArray(rows) ? rows : [];
+    var rowsEl = dialogOverlay.querySelector('.caf-dialog-hint-rows');
+    clearNode(rowsEl);
+    rows.forEach(function (row) {
+      var rowEl = document.createElement('div');
+      rowEl.className = 'caf-dialog-hint-row';
+      var labelEl = document.createElement('span');
+      labelEl.className = 'caf-dialog-hint-label';
+      labelEl.textContent = typeof row.label === 'function' ? row.label() : (row.label || '');
+      var valueEl = document.createElement('span');
+      valueEl.className = 'caf-dialog-hint-value';
+      valueEl.textContent = typeof row.value === 'function' ? row.value() : (row.value || '');
+      rowEl.appendChild(labelEl);
+      rowEl.appendChild(valueEl);
+      rowsEl.appendChild(rowEl);
+    });
+    rowsEl.hidden = rows.length === 0;
+    bodyEl.hidden = !body || rows.length > 0;
     var foot = dialogOverlay.querySelector('.caf-dialog-buttons');
     clearNode(foot);
     (cfg.buttons || []).forEach(function (item) {
@@ -1122,7 +1159,10 @@
       if (!st || !st.enabled) { chooseImportFile(); return; }
       showDialog({
         title: function () { return t('importSourceTitle'); },
-        body: function () { return t('importSourceHint'); },
+        hintRows: [
+          { label: function () { return t('importHintTypesLabel'); }, value: function () { return t('importHintTypes'); } },
+          { label: function () { return t('importHintFormatLabel'); }, value: function () { return t('importHintFormat'); } }
+        ],
         buttons: [
           { label: function () { return t('confirmCancel'); }, value: 'cancel' },
           { label: function () { return t('importFromFile'); }, value: 'file' },
@@ -1329,7 +1369,7 @@
       + '<div class="eth-app-info-titlebar"><h3 id="appInfoTitle"></h3>'
       + '<button type="button" class="eth-app-info-close" aria-label=""></button></div>'
       + '<div class="eth-app-info-body"><div id="appInfoContent"></div></div></div>';
-    overlay.addEventListener('click', function (event) { if (event.target === overlay) closeAppInfo(); });
+    bindOverlayDismiss(overlay, closeAppInfo);
     overlay.querySelector('.eth-app-info-close').addEventListener('click', closeAppInfo);
     document.body.appendChild(overlay);
     appInfoOverlay = overlay;
