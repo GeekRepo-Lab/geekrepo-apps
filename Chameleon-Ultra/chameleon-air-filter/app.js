@@ -1122,7 +1122,7 @@
       if (!st || !st.enabled) { chooseImportFile(); return; }
       showDialog({
         title: function () { return t('importSourceTitle'); },
-        body: function () { return ''; },
+        body: function () { return t('importSourceHint'); },
         buttons: [
           { label: function () { return t('confirmCancel'); }, value: 'cancel' },
           { label: function () { return t('importFromFile'); }, value: 'file' },

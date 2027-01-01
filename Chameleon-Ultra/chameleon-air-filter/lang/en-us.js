@@ -169,6 +169,7 @@
     confirmOk: 'OK',
     confirmCancel: 'Cancel',
     importSourceTitle: 'Choose import source',
+    importSourceHint: 'Supports .ntag / .bin files or images in the Card Pack NTAG213 category (45 pages × 4 bytes = 180 bytes).\nImported data is view-only; rescan the tag to reset the usage counter.',
     importFromLibrary: 'Import from Card Pack',
     importFromFile: 'Import from file…',
     libraryDisabled: 'Card Pack is not enabled',

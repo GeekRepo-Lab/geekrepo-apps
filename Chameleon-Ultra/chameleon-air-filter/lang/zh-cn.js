@@ -169,6 +169,7 @@
     confirmOk: '确定',
     confirmCancel: '取消',
     importSourceTitle: '选择导入来源',
+    importSourceHint: '支持 .ntag / .bin 文件或卡包「NTAG213」分类镜像（45 页 × 4 字节 = 180 字节）。\n导入后为仅查看模式，重置使用计数需重新扫描标签。',
     importFromLibrary: '从卡包导入',
     importFromFile: '从文件导入…',
     libraryDisabled: '卡包未启用',

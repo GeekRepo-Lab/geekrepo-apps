@@ -169,6 +169,7 @@
     confirmOk: '確定',
     confirmCancel: '取消',
     importSourceTitle: '選擇匯入來源',
+    importSourceHint: '支援 .ntag / .bin 檔案或卡包「NTAG213」分類映像（45 頁 × 4 位元組 = 180 位元組）。\n匯入後為僅檢視模式，重設使用計數需重新掃描標籤。',
     importFromLibrary: '從卡包匯入',
     importFromFile: '從檔案匯入…',
     libraryDisabled: '卡包未啟用',
